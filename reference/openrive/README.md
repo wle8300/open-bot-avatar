@@ -24,3 +24,21 @@ The original official Rive free-plan test asset remains separately available and
 - All 33 idle renders were compared against the original SVG-derived silhouette and transparent eye cutouts: worst binary alpha-mask intersection-over-union was 0.9970 (99.70%). Every eye center was transparent.
 - The independently authored robot reached its first enum state visibly; the optional Gourd accent binding changed actual rendered pixels without reloading the avatar. All seven Chromium tests passed in 3.2 minutes.
 - The official free-plan sample retains its splash; fresh OpenRive-authored assets showed no splash. Native runtime, actual Gourd host activity, and independent visual-editor authoring still need separate verification. Do not migrate the SVG renderer yet.
+
+### Experimental 2.5D Gourd motion
+
+Select **Gourd Bot · motion prototype** in the playground. It is a separate
+asset, not a replacement for the existing gallery characters. Generate it
+with `bun tools/author-openrive.ts /path/to/OpenRive --motion-prototype`.
+
+The prototype uses rounded-rectangle transparent eye paths, a sampled blink
+profile (~250 ms closing/reopening, minimum ~19% of open eye area in the
+reference), and a listening pulse (up to ~6.5% larger in diameter). The
+working loop projects the eyes around an imaginary surface, narrowing them
+at the sides and hiding them on the far side. Thinking uses yaw/pitch poses.
+These are original 2D keyframes rather than a true 3D rig; the body remains
+the Gourd silhouette. The activity interface and early-exit transitions
+remain unchanged. The reference recording is not distributed.
+
+Visual acceptance and native playback are still pending; the prototype
+does not migrate any existing Gourd Bot SVG asset.

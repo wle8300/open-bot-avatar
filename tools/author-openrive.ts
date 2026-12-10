@@ -17,7 +17,7 @@ type Gourd = {id:string;name:string;color:string;body:{closed:boolean;verts:Vert
 const gourds: Gourd[] = JSON.parse(readFileSync('reference/openrive/gourd-geometry.json','utf8'));
 const n = (v:number) => String(Math.round(v*1e5)/1e5);
 const attr=(o:Record<string,number>)=>Object.entries(o).map(([k,v])=>k+'="'+n(v)+'"').join(' ');
-function author(g:Gourd):string {
+function author(g:Gourd, motionPrototype=false):string {
   const color='FF'+g.color.slice(1).toUpperCase();
   const lines=['<Rive version="1" kind="fragment">','<Artboard name="BotAvatar" id="0:2" width="512" height="512" defaultStateMachineId="0:3" viewModelId="0:10">','<Node name="Character rig" id="0:5" x="256" y="256">','<Shape name="Original Gourd silhouette" id="0:6">'];
   for(const contour of g.body){
@@ -25,7 +25,7 @@ function author(g:Gourd):string {
     for(const v of contour.verts)lines.push('<CubicDetachedVertex '+attr(v)+'/>');
     lines.push('</PointsPath>');
   }
-  g.eyes.forEach((e,i)=>lines.push('<Ellipse id="0:'+ (20+i)+'" name="Eye hole '+(i+1)+'" '+attr({x:e.x,y:e.y,width:e.w,height:e.h,originX:.5,originY:.5})+'/>'));
+  g.eyes.forEach((e,i)=>lines.push('<'+(motionPrototype?'Rectangle cornerRadiusTL="'+n(e.w*.4)+'"':'Ellipse')+' id="0:'+ (20+i)+'" name="Eye hole '+(i+1)+'" '+attr({x:e.x,y:e.y,width:motionPrototype?e.w*.8:e.w,height:motionPrototype?e.h*1.1:e.h,originX:.5,originY:.5})+'/>'));
   lines.push('<Fill fillRule="1"><SolidColor colorValue="'+color+'"><DataBindContext sourcePathIds="0:10-0:14" propertyKey="37"/></SolidColor></Fill>','</Shape>','</Node>','<StateMachine name="BotAvatarV1" id="0:3"><StateMachineLayer name="Activity">','<AnyState x="0" y="-180"/>','<ExitState x="0" y="700"/>','<EntryState x="-220"><StateTransition stateToId="0:101"/></EntryState>');
   for(let i=0;i<states.length;i++){
     lines.push('<AnimationState id="0:'+(100+i)+'" animationId="0:'+(200+i)+'" x="'+(i%3)*240+'" y="'+Math.floor(i/3)*180+'">');
@@ -55,11 +55,50 @@ function author(g:Gourd):string {
       lines.push('</KeyedObject>');
     };
     const loop=(a:number,b:number):[number,number][]=>[[0,a],[Math.floor(end/2),b],[end,a]];
+    if(motionPrototype){
+      // Independent 2.5D face projection. The whole character retains its Gourd silhouette;
+      // eye holes travel over an imaginary sphere and disappear behind its far side.
+      const frames = i===3||i===4 ? 420 : i===2 ? 240 : 180;
+      // Retain the exact authored loop length in the Rive animation declaration.
+      lines[lines.length-1]=lines[lines.length-1]!.replace('duration="'+end+'"','duration="'+frames+'"');
+      const tau=2*Math.PI, smooth=(t:number)=>t*t*(3-2*t);
+      const curve=(points:number[],t:number)=>{const u=t*(points.length-1), k=Math.min(points.length-2,Math.floor(u));return points[k]!+(points[k+1]!-points[k]!)*smooth(u-k);};
+      const sample=Array.from({length:frames+1},(_,f)=>f);
+      const track=(fn:(f:number)=>number):[number,number][]=>sample.map(f=>[f,fn(f)]);
+      const blinking=(f:number)=>{
+        // Reference screen recording: 15 frames / 250 ms, min visible eye area ~19%.
+        const profile=[1,.99,.90,.90,.74,.35,.25,.19,.19,.24,.32,.43,.61,.78,.91,.98,1];
+        const k=f-(i===2?72:Math.floor(frames*.54));return profile[k]??1;
+      };
+      const angles=(f:number)=>{
+        const t=f/frames;
+        if(i===4)return {yaw:tau*t,pitch:.30*Math.sin(tau*t),roll:.15*Math.sin(tau*t)};
+        if(i===3)return {yaw:curve([0,-.65,-.65,.18,.15,0],t),pitch:curve([0,-.48,-.48,.35,.65,0],t),roll:.16*Math.sin(tau*t)};
+        if(i===2)return {yaw:.09*Math.sin(tau*t),pitch:0,roll:0};
+        return {yaw:i===0?0:.13*Math.sin(tau*t),pitch:i===0?0:.09*Math.sin(tau*t),roll:i===0?0:.025*Math.sin(tau*t)};
+      };
+      const scale=(f:number)=>i===2?1+.065*(.5-.5*Math.cos(tau*f/frames)):i===7?1+.035*Math.sin(Math.PI*f/frames):1;
+      keyed(5,[[14,track(()=>256)],[15,track(f=>angles(f).roll)],[16,track(scale)],[17,track(scale)]]);
+      g.eyes.forEach((e,iEye)=>{
+        const theta=Math.asin(e.x/170);
+        const projected=(f:number)=>{
+          const {yaw,pitch}=angles(f), a=theta+yaw;
+          const x=Math.sin(a), z=Math.cos(a), py=-Math.sin(pitch)*z, depth=z*Math.cos(pitch);
+          // Keep cuts inside the irregular Gourd boundary. Back-facing eyes shrink
+          // continuously to a negligible point rather than popping out.
+          const visible=Math.max(.001,Math.min(1,depth/.24));
+          return {x:170*x,y:e.y+105*py,depth:Math.max(.03,depth),visible,roll:-.32*Math.sin(yaw)*Math.cos(pitch)};
+        };
+        const mood=i===0?.2:i===5?1.07:i===8?.67:1;
+        keyed(20+iEye,[[13,track(f=>projected(f).x)],[14,track(f=>projected(f).y)],[15,track(f=>projected(f).roll)],[16,track(f=>projected(f).depth*projected(f).visible/Math.cos(theta))],[17,track(f=>mood*blinking(f)*projected(f).visible)]]);
+      });
+    }else{
     keyed(5,[[14,loop(256+y!,256+y!-breath!)],[15,loop(rot!,rot!+breath!*.004)],[16,loop(1,1+breath!*.002)],[17,loop(1,1-breath!*.002)]]);
     g.eyes.forEach((e,iEye)=>{
       const eyeKeys = i===1 ? [[0,eye!],[128,eye!],[135,.12],[144,eye!],[end,eye!]] as [number,number][] : loop(eye!,Math.max(.12,eye!-.08));
       keyed(20+iEye,[[13,loop(e.x+lookX!,e.x+lookX!)],[14,loop(e.y+lookY!,e.y+lookY!)],[16,loop(i===5?1.12:1,i===5?1.12:1)],[17,eyeKeys]]);
     });
+    }
     lines.push('</LinearAnimation>');
   }
   lines.push('</Artboard>','<DataEnumCustom name="Activity" id="0:13">');
@@ -77,6 +116,14 @@ function compile(source:string) {
   for(const ab of doc.artboards)for(const sm of ab.stateMachines)walk(sm);
   if(count!==8)throw Error('Expected eight explicit first-enum transitions, found '+count);
   return exportRiv(doc);
+}
+if(process.argv.includes('--motion-prototype')){
+  const g=gourds[0]!;
+  const source=author(g,true);
+  writeFileSync('reference/openrive/gourd-motion-prototype.rml',source);
+  writeFileSync('public/gourd-motion-prototype.riv',compile(source));
+  console.log('Authored one isolated Gourd motion prototype.');
+  process.exit(0);
 }
 mkdirSync('public/gourds',{recursive:true});mkdirSync('reference/openrive/gourds',{recursive:true});
 const robot=compile(readFileSync('reference/openrive/robot.rml','utf8'));
