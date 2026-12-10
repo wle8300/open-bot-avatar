@@ -68,3 +68,7 @@ Before accepting production uploads or labeling v1 stable:
 - Document actual supported platforms, authoring/export constraints and measured shortcomings. This draft does not assert a working upload feature.
 
 Reference: [Rive runtime and platform overview](https://rive.app/use-cases), [Rive data binding concepts](https://rive.app/blog/getting-started-with-data-binding).
+
+## Experimental additional profile
+
+The [sprite atlas profile draft](sprite-atlas-profile.md) reuses the nine activity names but is not part of Rive conformance.

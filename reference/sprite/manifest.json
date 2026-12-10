@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "profile": "sprite-atlas",
+  "columns": 4,
+  "rows": 3,
+  "frameSize": 64,
+  "fps": 15,
+  "anchor": 0,
+  "states": {
+    "inactive": {
+      "loop": [
+        1
+      ]
+    },
+    "idle": {
+      "loop": [
+        0
+      ]
+    },
+    "listening": {
+      "entry": [
+        0,
+        2,
+        3
+      ],
+      "loop": [
+        3
+      ],
+      "exit": "reverse"
+    },
+    "thinking": {
+      "loop": [
+        4
+      ]
+    },
+    "working": {
+      "loop": [
+        5,
+        6,
+        5,
+        0
+      ],
+      "exit": [
+        7,
+        0
+      ],
+      "exitWhenFrames": [
+        5,
+        6
+      ]
+    },
+    "awaitingApproval": {
+      "loop": [
+        8
+      ]
+    },
+    "responding": {
+      "loop": [
+        9,
+        0
+      ]
+    },
+    "success": {
+      "loop": [
+        10
+      ]
+    },
+    "error": {
+      "loop": [
+        11
+      ]
+    }
+  }
+}

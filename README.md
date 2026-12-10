@@ -5,6 +5,7 @@ An open, MIT-licensed contract for animated AI assistant avatars. Author a chara
 **Status: v0.1 draft.** The browser playground, original reference and independently OpenRive-authored candidate avatars are working. Native conformance is not yet certified.
 
 - [Specification](docs/spec.md)
+- [Experimental sprite atlas profile](docs/sprite-atlas-profile.md)
 - [Reference Rive source](reference/scene.rml)
 - [Download reference avatar](public/gourd-reference-avatar.riv) (free-plan Rive splash screen retained)
 - [OpenRive authoring workflow and 33 Gourd candidates](reference/openrive/README.md)
