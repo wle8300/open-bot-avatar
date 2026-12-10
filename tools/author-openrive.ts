@@ -17,6 +17,37 @@ type Gourd = {id:string;name:string;color:string;body:{closed:boolean;verts:Vert
 const gourds: Gourd[] = JSON.parse(readFileSync('reference/openrive/gourd-geometry.json','utf8'));
 const n = (v:number) => String(Math.round(v*1e5)/1e5);
 const attr=(o:Record<string,number>)=>Object.entries(o).map(([k,v])=>k+'="'+n(v)+'"').join(' ');
+/** Keep the rounded cutout inside the authored silhouette even at grazing angles.
+ * The generous rectangular bounds are conservative for capsule-shaped eyes. */
+function projectEye(g:Gourd,e:Gourd['eyes'][number],yaw:number,pitch:number) {
+  const theta=Math.asin(e.x/170),a=theta+yaw,z=Math.cos(a),depth=z*Math.cos(pitch);
+  const visible=Math.max(.001,Math.min(1,depth/.24));
+  let x=170*Math.sin(a),y=e.y-105*Math.sin(pitch)*z;
+  const roll=-.32*Math.sin(yaw)*Math.cos(pitch);
+  let sx=Math.max(.03,z)*visible/Math.cos(theta),sy=visible*Math.max(.03,Math.cos(pitch));
+  const verts=g.body[0]!.verts;
+  function inside(px:number,py:number){
+    let hit=false;
+    for(let i=0,j=verts.length-1;i<verts.length;j=i++){
+      const a=verts[i]!,b=verts[j]!;
+      if((a.y>py)!==(b.y>py) && px<(b.x-a.x)*(py-a.y)/(b.y-a.y)+a.x)hit=!hit;
+    }
+    return hit;
+  }
+  // If a projected center grazes a concave edge, pull it gently inward.
+  for(let i=0;i<20&&!inside(x,y);i++){x*=.94;y=e.y+(y-e.y)*.94;}
+  const c=Math.cos(roll),s=Math.sin(roll);
+  const fits=(k:number)=>{
+    const w=e.w*.4*sx*k+1.5,h=e.h*.55*sy*k+1.5;
+    return [-1,1].every(a=>[-1,1].every(b=>inside(x+a*w*c-b*h*s,y+a*w*s+b*h*c)));
+  };
+  if(!fits(1)){
+    let lo=0,hi=1;
+    for(let j=0;j<14;j++){const mid=(lo+hi)/2;if(fits(mid))lo=mid;else hi=mid;}
+    sx*=Math.max(.001,lo);sy*=Math.max(.001,lo);
+  }
+  return {x,y,roll,sx,sy};
+}
 function author(g:Gourd, motionPrototype=false):string {
   const color='FF'+g.color.slice(1).toUpperCase();
   const lines=['<Rive version="1" kind="fragment">','<Artboard name="BotAvatar" id="0:2" width="512" height="512" defaultStateMachineId="0:3" viewModelId="0:10">','<Node name="Character rig" id="0:5" x="256" y="256">','<Shape name="Original Gourd silhouette" id="0:6">'];
@@ -80,17 +111,9 @@ function author(g:Gourd, motionPrototype=false):string {
       const scale=(f:number)=>i===2?1+.065*(.5-.5*Math.cos(tau*f/frames)):i===7?1+.035*Math.sin(Math.PI*f/frames):1;
       keyed(5,[[14,track(()=>256)],[15,track(f=>angles(f).roll)],[16,track(scale)],[17,track(scale)]]);
       g.eyes.forEach((e,iEye)=>{
-        const theta=Math.asin(e.x/170);
-        const projected=(f:number)=>{
-          const {yaw,pitch}=angles(f), a=theta+yaw;
-          const x=Math.sin(a), z=Math.cos(a), py=-Math.sin(pitch)*z, depth=z*Math.cos(pitch);
-          // Keep cuts inside the irregular Gourd boundary. Back-facing eyes shrink
-          // continuously to a negligible point rather than popping out.
-          const visible=Math.max(.001,Math.min(1,depth/.24));
-          return {x:170*x,y:e.y+105*py,depth:Math.max(.03,depth),visible,roll:-.32*Math.sin(yaw)*Math.cos(pitch)};
-        };
+        const projected=(f:number)=>{const {yaw,pitch}=angles(f);return projectEye(g,e,yaw,pitch);};
         const mood=i===0?.2:i===5?1.07:i===8?.67:1;
-        keyed(20+iEye,[[13,track(f=>projected(f).x)],[14,track(f=>projected(f).y)],[15,track(f=>projected(f).roll)],[16,track(f=>projected(f).depth*projected(f).visible/Math.cos(theta))],[17,track(f=>mood*blinking(f)*projected(f).visible)]]);
+        keyed(20+iEye,[[13,track(f=>projected(f).x)],[14,track(f=>projected(f).y)],[15,track(f=>projected(f).roll)],[16,track(f=>projected(f).sx)],[17,track(f=>mood*blinking(f)*projected(f).sy)]]);
       });
     }else{
     keyed(5,[[14,loop(256+y!,256+y!-breath!)],[15,loop(rot!,rot!+breath!*.004)],[16,loop(1,1+breath!*.002)],[17,loop(1,1-breath!*.002)]]);
@@ -118,12 +141,7 @@ function author(g:Gourd, motionPrototype=false):string {
     };
     keyed(5,[[14,()=>256],[15,()=>0],[16,()=>1],[17,()=>1]]);
     g.eyes.forEach((e,iEye)=>{
-      const theta=Math.asin(e.x/170);
-      const project=(yaw:number,pitch:number)=>{
-        const a=theta+yaw,x=Math.sin(a),z=Math.cos(a),depth=z*Math.cos(pitch);
-        const visible=Math.max(.001,Math.min(1,depth/.24));
-        return {x:170*x,y:e.y-105*Math.sin(pitch)*z,roll:-.32*Math.sin(yaw)*Math.cos(pitch),sx:Math.max(.03,depth)*visible/Math.cos(theta),sy:visible};
-      };
+      const project=(yaw:number,pitch:number)=>projectEye(g,e,yaw,pitch);
       keyed(20+iEye,[[13,(y,p)=>project(y,p).x],[14,(y,p)=>project(y,p).y],[15,(y,p)=>project(y,p).roll],[16,(y,p)=>project(y,p).sx],[17,(y,p)=>project(y,p).sy]]);
     });
     lines.push('</LinearAnimation>');
