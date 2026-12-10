@@ -101,6 +101,33 @@ function author(g:Gourd, motionPrototype=false):string {
     }
     lines.push('</LinearAnimation>');
   }
+  if(motionPrototype){
+    // Optional inspector timeline only. A grid of actual rig poses authored
+    // in the same file permits interactive yaw and pitch without scripts.
+    const fps=60, yawSteps=72, pitchSteps=30, duration=(yawSteps+1)*(pitchSteps+1)-1;
+    lines.push('<LinearAnimation name="InspectOrbit" id="0:220" fps="'+fps+'" duration="'+duration+'">');
+    const frames=Array.from({length:duration+1},(_,f)=>({f,yaw:(f%(yawSteps+1)*5-180)*Math.PI/180,pitch:(Math.floor(f/(yawSteps+1))*5-75)*Math.PI/180}));
+    const keyed=(target:number,values:[number,(yaw:number,pitch:number)=>number][])=>{
+      lines.push('<KeyedObject objectId="0:'+target+'">');
+      for(const [key,fn] of values){
+        lines.push('<KeyedProperty propertyKey="'+key+'">');
+        for(const {f,yaw,pitch} of frames)lines.push('<KeyFrameDouble interpolationType="linear" frame="'+f+'" value="'+n(fn(yaw,pitch))+'"/>');
+        lines.push('</KeyedProperty>');
+      }
+      lines.push('</KeyedObject>');
+    };
+    keyed(5,[[14,()=>256],[15,()=>0],[16,()=>1],[17,()=>1]]);
+    g.eyes.forEach((e,iEye)=>{
+      const theta=Math.asin(e.x/170);
+      const project=(yaw:number,pitch:number)=>{
+        const a=theta+yaw,x=Math.sin(a),z=Math.cos(a),depth=z*Math.cos(pitch);
+        const visible=Math.max(.001,Math.min(1,depth/.24));
+        return {x:170*x,y:e.y-105*Math.sin(pitch)*z,roll:-.32*Math.sin(yaw)*Math.cos(pitch),sx:Math.max(.03,depth)*visible/Math.cos(theta),sy:visible};
+      };
+      keyed(20+iEye,[[13,(y,p)=>project(y,p).x],[14,(y,p)=>project(y,p).y],[15,(y,p)=>project(y,p).roll],[16,(y,p)=>project(y,p).sx],[17,(y,p)=>project(y,p).sy]]);
+    });
+    lines.push('</LinearAnimation>');
+  }
   lines.push('</Artboard>','<DataEnumCustom name="Activity" id="0:13">');
   for(const state of states)lines.push('<DataEnumValue key="'+state+'" value="'+state+'"/>');
   lines.push('</DataEnumCustom>','<ViewModel name="BotAvatarV1" id="0:10"><ViewModelPropertyEnumCustom name="activity" id="0:12" enumId="0:13"/><ViewModelPropertyColor name="accent" id="0:14"/><ViewModelInstance name="Default" id="0:11"><ViewModelInstanceEnum propertyValue="1" viewModelPropertyId="0:12"/><ViewModelInstanceColor propertyValue="'+color+'" viewModelPropertyId="0:14"/></ViewModelInstance></ViewModel>','</Rive>');

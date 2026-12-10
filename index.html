@@ -15,6 +15,15 @@
 <div class="stage">
 <div class="stage-top"><span id="filename">No avatar loaded</span><span id="status">Idle</span></div>
 <div class="canvas-wrap"><canvas id="avatar" width="512" height="512" aria-label="Avatar animation preview" role="img"></canvas><p id="empty">Upload a .riv file to get started.</p></div>
+<div id="rig-inspector" class="inspector" hidden>
+<p id="orbit-help">Drag to orbit. Scroll to zoom. Use the sliders for precise adjustments.</p>
+<div id="orbit-controls" hidden>
+<label for="yaw">Yaw <output id="yaw-value">0°</output></label><input id="yaw" type="range" min="-180" max="180" step="5" value="0">
+<label for="pitch">Pitch <output id="pitch-value">0°</output></label><input id="pitch" type="range" min="-75" max="75" step="5" value="0">
+</div>
+<label for="zoom">Zoom <output id="zoom-value">100%</output></label><input id="zoom" type="range" min="50" max="250" step="5" value="100">
+<div class="actions"><button id="reset-view" type="button">Reset view</button><button id="resume-animation" type="button" hidden>Resume animation</button></div>
+</div>
 <div class="upload"><label for="file">Choose .riv file</label><input id="file" type="file" accept=".riv,application/octet-stream"><button id="clear" disabled>Remove</button></div>
 <div class="samples"><button id="sample" type="button">Try reference avatar</button><a id="download-reference" href="./gourd-reference-avatar.riv" download>Download .riv</a></div>
 <div class="gallery"><label for="gallery">OpenRive character gallery</label><select id="gallery" disabled><option value="">Choose a character</option><option value="gourd-motion-prototype.riv">Gourd Bot · motion prototype</option><option value="openrive-robot.riv">OpenRive robot</option></select><button id="gallery-load" disabled>Load character</button><a id="gallery-download" hidden download>Download selected .riv</a></div>

@@ -23,6 +23,72 @@ const accentInput = get<HTMLInputElement>('accent');
 let activity: Activity = 'idle';
 let generation = 0;
 let interval: number | undefined;
+const inspector = get('rig-inspector'), orbitControls = get('orbit-controls');
+const yawInput = get<HTMLInputElement>('yaw'), pitchInput = get<HTMLInputElement>('pitch'), zoomInput = get<HTMLInputElement>('zoom');
+const resumeButton = get<HTMLButtonElement>('resume-animation');
+const wrap = document.querySelector<HTMLElement>('.canvas-wrap')!;
+let canOrbit = false, manual = false, yaw = 0, pitch = 0, zoom = 100;
+let drag: {id:number;x:number;y:number;yaw:number;pitch:number} | undefined;
+function setZoom(value:number) {
+  zoom = Math.min(250, Math.max(50, Math.round(value/5)*5));
+  zoomInput.value = String(zoom);
+  get('zoom-value').textContent = zoom+'%';
+  canvas.style.transform = 'scale('+zoom/100+')';
+}
+function setOrbit(y:number,p:number) {
+  if (!canOrbit || !player) return;
+  if(!manual){
+    stopStress();
+    player.stop('BotAvatarV1');
+    player.pause('InspectOrbit');
+    manual = true;
+    resumeButton.hidden = false;
+  }
+  yaw = ((y+180)%360+360)%360-180;
+  pitch = Math.max(-75,Math.min(75,p));
+  const yStep=Math.round(yaw/5), pStep=Math.round(pitch/5);
+  yawInput.value=String(yStep*5); pitchInput.value=String(pStep*5);
+  get('yaw-value').textContent=yawInput.value+'°';get('pitch-value').textContent=pitchInput.value+'°';
+  // InspectOrbit is a separately authored pose grid. The normal activity
+  // machine is stopped during inspection. Only the named timeline is scrubbed.
+  player.scrub('InspectOrbit',((pStep+15)*73+yStep+36)/60);
+}
+function resumeAnimation(){
+  if(!manual) return;
+  manual=false; resumeButton.hidden=true;
+  player?.stop('InspectOrbit');
+  if(player){
+    const vm=player.viewModelInstance;
+    player.play('BotAvatarV1');
+    player.bindViewModelInstance(vm);
+    if(motion.checked||document.hidden) player.pause('BotAvatarV1');
+  }
+}
+wrap.addEventListener('pointerdown',e=>{
+  if(!canOrbit || e.button!==0) return;
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,yaw,pitch};
+  wrap.setPointerCapture(e.pointerId);wrap.classList.add('dragging');
+  setOrbit(yaw,pitch);
+});
+wrap.addEventListener('pointermove',e=>{
+  if(!drag||drag.id!==e.pointerId)return;
+  setOrbit(drag.yaw+(e.clientX-drag.x)*.6,drag.pitch-(e.clientY-drag.y)*.6);
+});
+function endDrag(e:PointerEvent){
+  if(drag?.id===e.pointerId){drag=undefined;wrap.classList.remove('dragging');}
+}
+wrap.addEventListener('pointerup',endDrag);wrap.addEventListener('pointercancel',endDrag);wrap.addEventListener('lostpointercapture',endDrag);
+wrap.addEventListener('wheel',e=>{
+  if(!binding)return;
+  e.preventDefault();
+  setZoom(zoom*Math.exp(-Math.max(-100,Math.min(100,e.deltaY))*.0025));
+},{passive:false});
+yawInput.addEventListener('input',()=>setOrbit(Number(yawInput.value),pitch));
+pitchInput.addEventListener('input',()=>setOrbit(yaw,Number(pitchInput.value)));
+zoomInput.addEventListener('input',()=>setZoom(Number(zoomInput.value)));
+get('reset-view').addEventListener('click',()=>{setZoom(100);if(manual)setOrbit(0,0);});
+resumeButton.addEventListener('click',resumeAnimation);
+
 const resize = new ResizeObserver(() => { if (binding) player?.resizeDrawingSurfaceToCanvas(); });
 resize.observe(canvas);
 const buttons = ACTIVITIES.map(value => {
@@ -36,7 +102,9 @@ const buttons = ACTIVITIES.map(value => {
   return button;
 });
 function setActivity(next: Activity) {
-  if (!binding || next === activity) return;
+  if (!binding) return;
+  resumeAnimation();
+  if(next === activity) return;
   binding.value = next;
   activity = next;
   get('status').textContent = LABELS[next];
@@ -64,6 +132,11 @@ function reset() {
   stopStress();
   binding = null;
   accent = null;
+  canOrbit=false;manual=false;drag=undefined;yaw=0;pitch=0;
+  wrap.classList.remove('orbitable','dragging');
+  inspector.hidden=true;orbitControls.hidden=true;resumeButton.hidden=true;
+  yawInput.value='0';pitchInput.value='0';get('yaw-value').textContent='0°';get('pitch-value').textContent='0°';
+  setZoom(100);
   player?.cleanup();
   player = undefined;
   canvas.getContext('2d')?.clearRect(0, 0, canvas.width, canvas.height);
@@ -113,6 +186,10 @@ async function loadAvatar(selected: File) {
           current.bindViewModelInstance(vm);
           current.volume = 0;
           binding = prop;
+          canOrbit=artboard.animations.includes('InspectOrbit');
+          inspector.hidden=false;orbitControls.hidden=!canOrbit;
+          wrap.classList.toggle('orbitable',canOrbit);
+          get('orbit-help').textContent=canOrbit?'Drag to orbit. Scroll to zoom. Use sliders for precise adjustments.':'Scroll to zoom, or use the slider. Orbit requires an InspectOrbit timeline.';
           accent = vm.color('accent');
           if (accent) accentInput.value = '#' + (accent.value & 0xffffff).toString(16).padStart(6, '0');
           current.resizeDrawingSurfaceToCanvas();
@@ -165,6 +242,7 @@ clear.addEventListener('click', () => { reset(); result.textContent = 'Avatar re
 speed.addEventListener('input', () => { get('interval').textContent = speed.value + ' ms'; if (interval !== undefined) { stopStress(); startStress(); } });
 function startStress() {
   if (!binding || motion.checked) return;
+  resumeAnimation();
   let index = 0;
   const sequence: Activity[] = ACTIVITIES.flatMap(from => ACTIVITIES.filter(to => to !== from).flatMap(to => [from, to]));
   stress.disabled = true;
@@ -176,12 +254,12 @@ stop.addEventListener('click', stopStress);
 motion.addEventListener('change', () => {
   stopStress();
   if (motion.checked) player?.pause();
-  else player?.play();
+  else if(!manual) player?.play('BotAvatarV1');
   controls(!!binding);
 });
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { stopStress(); player?.pause(); }
-  else if (!motion.checked && binding) player?.play();
+  else if (!motion.checked && binding && !manual) player?.play('BotAvatarV1');
 });
 window.addEventListener('pagehide', reset);
 reset();

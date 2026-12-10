@@ -42,3 +42,11 @@ remain unchanged. The reference recording is not distributed.
 
 Visual acceptance and native playback are still pending; the prototype
 does not migrate any existing Gourd Bot SVG asset.
+
+The prototype also includes the experimental `InspectOrbit` timeline (5° pose
+grid: yaw ±180°, pitch ±75°). The playground lets you drag the actual Rive
+preview, use accessible yaw/pitch sliders, and scroll or use the zoom slider.
+Manual inspection stops normal activity playback until Resume animation or
+an activity button is pressed. Zoom is a preview-only transform; it works
+with every avatar. This optional inspector convention is not a requirement
+of the avatar specification and uses the pinned browser runtime's scrub API.
