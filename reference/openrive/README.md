@@ -65,3 +65,18 @@ inside the original contour. The earlier spherical prototype is retained
 for direct comparison. Both export ordinary self-contained Rive animations.
 No STL/GLB/OBJ import is supported by the pinned OpenRive source used here;
 a genuine 3D source model would require an offline projection/bake pipeline.
+
+### Experimental whole-body alternative
+
+**Gourd Bot · whole-body prototype** bakes a rotating inferred 3D volume into
+a single Rive contour. The body and the asymmetric stem are reconstructed
+from front-outline cross sections, then projected together with eye surface
+anchors. A radial outline approximation keeps the two parts connected and
+the eyes are constrained to the resulting contour. This is a prototype,
+not a recovered production 3D model: depth, stem thickness, and projected
+contours are inferred; the front path is resampled to 64 vertices.
+The inspector grid is 5° and the activity contour tracks are sampled at
+10 fps with interpolation. The file is near the playground's 5 MiB limit.
+The large generated RML is reproducible rather than checked in:
+`bun tools/author-openrive.ts /path/to/OpenRive --solid-prototype`.
+Other gallery avatars are unchanged.

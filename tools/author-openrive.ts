@@ -6,6 +6,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import {makeSolidRig,SOLID_VERTICES} from './solid-gourd';
 
 const root = process.argv[2];
 if (!root) throw Error('Pass the OpenRive checkout directory.');
@@ -19,7 +20,7 @@ const n = (v:number) => String(Math.round(v*1e5)/1e5);
 const attr=(o:Record<string,number>)=>Object.entries(o).map(([k,v])=>k+'="'+n(v)+'"').join(' ');
 /** Keep the rounded cutout inside the authored silhouette even at grazing angles.
  * The generous rectangular bounds are conservative for capsule-shaped eyes. */
-function projectEye(g:Gourd,e:Gourd['eyes'][number],yaw:number,pitch:number,surface=false) {
+function projectEye(g:Gourd,e:Gourd['eyes'][number],yaw:number,pitch:number,surface=false,solid?:ReturnType<typeof makeSolidRig>) {
   const theta=Math.asin(e.x/170),a=theta+yaw,z=Math.cos(a),depth=z*Math.cos(pitch);
   const visible=Math.max(.001,Math.min(1,depth/.24));
   let x=170*Math.sin(a),y=e.y-105*Math.sin(pitch)*z;
@@ -29,7 +30,8 @@ function projectEye(g:Gourd,e:Gourd['eyes'][number],yaw:number,pitch:number,surf
     const fitted=surfaceEye(g,e,yaw,pitch);
     ({x,y,roll,sx,sy}=fitted);
   }
-  const verts=g.body[0]!.verts;
+  if(solid)({x,y,roll,sx,sy}=solid.eye(e,yaw,pitch));
+  const verts=solid?solid.silhouette(yaw,pitch):g.body[0]!.verts;
   function inside(px:number,py:number){
     let hit=false;
     for(let i=0,j=verts.length-1;i<verts.length;j=i++){
@@ -105,10 +107,15 @@ function surfaceEye(g:Gourd,e:Gourd['eyes'][number],yaw:number,pitch:number){
   const roll=Math.max(-Math.PI/2,Math.min(Math.PI/2,Math.atan2(-t.vx,t.vy)))*facing;
   return {x:p.x,y:p.y,roll,sx,sy};
 }
-function author(g:Gourd, motionPrototype=false, surface=false):string {
+function author(g:Gourd, motionPrototype=false, surface=false, solidVolume=false):string {
+  const solid=solidVolume?makeSolidRig(g):undefined;
   const color='FF'+g.color.slice(1).toUpperCase();
   const lines=['<Rive version="1" kind="fragment">','<Artboard name="BotAvatar" id="0:2" width="512" height="512" defaultStateMachineId="0:3" viewModelId="0:10">','<Node name="Character rig" id="0:5" x="256" y="256">','<Shape name="Original Gourd silhouette" id="0:6">'];
-  for(const contour of g.body){
+  if(solid){
+    lines.push('<PointsPath isClosed="true">');
+    solid.silhouette(0,0).forEach((v,i)=>lines.push('<StraightVertex id="0:'+(1000+i)+'" '+attr(v)+'/>'));
+    lines.push('</PointsPath>');
+  }else for(const contour of g.body){
     lines.push('<PointsPath isClosed="'+contour.closed+'">');
     for(const v of contour.verts)lines.push('<CubicDetachedVertex '+attr(v)+'/>');
     lines.push('</PointsPath>');
@@ -167,8 +174,13 @@ function author(g:Gourd, motionPrototype=false, surface=false):string {
       };
       const scale=(f:number)=>i===2?1+.065*(.5-.5*Math.cos(tau*f/frames)):i===7?1+.035*Math.sin(Math.PI*f/frames):1;
       keyed(5,[[14,track(()=>256)],[15,track(f=>angles(f).roll)],[16,track(scale)],[17,track(scale)]]);
+      if(solid){
+        // Sample the changing outline at 10 fps; interpolate between poses.
+        const poses=sample.filter(f=>f%6===0||f===frames).map(f=>({f,pts:solid.silhouette(angles(f).yaw,angles(f).pitch)}));
+        for(let v=0;v<SOLID_VERTICES;v++)keyed(1000+v,[[24,poses.map(({f,pts})=>[f,pts[v]!.x])],[25,poses.map(({f,pts})=>[f,pts[v]!.y])]]);
+      }
       g.eyes.forEach((e,iEye)=>{
-        const projected=(f:number)=>{const {yaw,pitch}=angles(f);return projectEye(g,e,yaw,pitch,surface);};
+        const projected=(f:number)=>{const {yaw,pitch}=angles(f);return projectEye(g,e,yaw,pitch,surface,solid);};
         const mood=i===0?.2:i===5?1.07:i===8?.67:1;
         keyed(20+iEye,[[13,track(f=>projected(f).x)],[14,track(f=>projected(f).y)],[15,track(f=>projected(f).roll)],[16,track(f=>projected(f).sx)],[17,track(f=>mood*blinking(f)*projected(f).sy)]]);
       });
@@ -197,8 +209,21 @@ function author(g:Gourd, motionPrototype=false, surface=false):string {
       lines.push('</KeyedObject>');
     };
     keyed(5,[[14,()=>256],[15,()=>0],[16,()=>1],[17,()=>1]]);
+    if(solid){
+      // Inspector grid retains all 5° authored outline poses.
+      const poses=frames.map(({yaw,pitch})=>solid.silhouette(yaw,pitch));
+      for(let v=0;v<SOLID_VERTICES;v++){
+        lines.push('<KeyedObject objectId="0:'+(1000+v)+'">');
+        for(const [key,coord] of [[24,'x'],[25,'y']] as const){
+          lines.push('<KeyedProperty propertyKey="'+key+'">');
+          for(let f=0;f<poses.length;f++)lines.push('<KeyFrameDouble interpolationType="linear" frame="'+f+'" value="'+n(poses[f]![v]![coord])+'"/>');
+          lines.push('</KeyedProperty>');
+        }
+        lines.push('</KeyedObject>');
+      }
+    }
     g.eyes.forEach((e,iEye)=>{
-      const project=(yaw:number,pitch:number)=>projectEye(g,e,yaw,pitch,surface);
+      const project=(yaw:number,pitch:number)=>projectEye(g,e,yaw,pitch,surface,solid);
       keyed(20+iEye,[[13,(y,p)=>project(y,p).x],[14,(y,p)=>project(y,p).y],[15,(y,p)=>project(y,p).roll],[16,(y,p)=>project(y,p).sx],[17,(y,p)=>project(y,p).sy]]);
     });
     lines.push('</LinearAnimation>');
@@ -218,6 +243,13 @@ function compile(source:string) {
   for(const ab of doc.artboards)for(const sm of ab.stateMachines)walk(sm);
   if(count!==8)throw Error('Expected eight explicit first-enum transitions, found '+count);
   return exportRiv(doc);
+}
+if(process.argv.includes('--solid-prototype')){
+  const source=author(gourds[0]!,true,true,true);
+  writeFileSync('reference/openrive/gourd-solid-prototype.rml',source);
+  writeFileSync('public/gourd-solid-prototype.riv',compile(source));
+  console.log('Authored whole-body Gourd motion prototype.');
+  process.exit(0);
 }
 if(process.argv.includes('--surface-prototype')){
   const source=author(gourds[0]!,true,true);

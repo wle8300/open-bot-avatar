@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 import {ACTIVITIES} from '../src/contract';
 
-for (const asset of ['gourd-motion-prototype.riv','gourd-surface-prototype.riv']) {
+for (const asset of ['gourd-motion-prototype.riv','gourd-surface-prototype.riv','gourd-solid-prototype.riv']) {
 test(asset+' motion prototype: listening scale, blink, back-face, interrupted state changes',async({page})=>{
   test.setTimeout(50_000);
   await page.goto('/');
