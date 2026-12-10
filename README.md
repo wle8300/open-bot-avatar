@@ -19,7 +19,7 @@ pnpm install
 pnpm dev
 ```
 
-Open http://127.0.0.1:4176. Select **Try reference avatar**, choose one of the 33 Gourd characters or the OpenRive robot from the character gallery, or choose your own .riv file. Switch all nine activity states, including rapid interruptions with the adjustable stress test. Files are read locally in the browser, not uploaded to a server. No account or Gourd dependency is required.
+Open http://127.0.0.1:4176. Select **Gourd Bot** for the interactive Rive example or **Blu** for a video demonstration of the experimental 3D avatar workflow. The 3D video is not a conformance claim or an interactive GLB implementation. You can also choose your own .riv file. Switch all nine activity states, including rapid interruptions with the adjustable stress test. The full historical Rive gallery is available at `/?gallery=all` for development and regression testing. Files are read locally in the browser, not uploaded to a server. No account or Gourd dependency is required.
 
 ## Create an avatar
 
@@ -50,4 +50,6 @@ Gourd Bot is the originating project; this specification is not exclusive to it.
 
 ## License
 
-MIT. The included original reference artwork and authoring source are licensed under MIT. Rive tooling and runtimes have their own terms; the exported reference retains the required splash.
+MIT for the code, specification, and original reference artwork and authoring source. Rive tooling and runtimes have their own terms; the exported reference retains the required splash.
+
+The Blu video (`public/blu-demo.mp4`) is a rendered demonstration using [Anime Girl Character - Blu](https://www.fab.com/listings/6ccdbbe7-edf3-4219-8431-d9cf4cd1680f), acquired under the [Fab Standard License](https://www.fab.com/eula). The third-party model, rig, textures, and source files are not included or sublicensed under MIT. The video is a showcase only.

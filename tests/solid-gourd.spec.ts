@@ -1,8 +1,8 @@
 import {expect,test} from '@playwright/test';
 test('whole-body rig changes silhouette and keeps eye cuts attached',async({page})=>{
   test.setTimeout(45_000);
-  await page.goto('/');
-  await page.getByLabel('OpenRive character gallery').selectOption('gourd-solid-prototype.riv');
+  await page.goto('/?gallery=all');
+  await page.getByLabel('Avatar showcase').selectOption('gourd-solid-prototype.riv');
   await page.getByRole('button',{name:'Load character'}).click();
   await expect(page.locator('#result')).toContainText('Activity contract detected');
   await page.locator('canvas').evaluate(c=>{c.style.width='192px';c.style.height='192px';});

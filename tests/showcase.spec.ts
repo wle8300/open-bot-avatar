@@ -1,0 +1,27 @@
+import {expect,test} from '@playwright/test';
+test('focused showcase plays Blu video only and restores interactive Gourd controls',async({page})=>{
+  const requests:string[]=[];page.on('request',r=>requests.push(r.url()));
+  await page.goto('/');
+  const select=page.getByLabel('Avatar showcase');
+  await expect(select).toBeEnabled();
+  expect(await select.locator('option').evaluateAll(opts=>opts.map(o=>(o as HTMLOptionElement).value))).toEqual(['','solid/inspect/gourd-bot.riv','blu-demo.mp4']);
+  await select.selectOption('blu-demo.mp4');
+  await expect(page.locator('#blu-video')).toBeVisible();
+  await expect(page.locator('#avatar')).toBeHidden();
+  await expect.poll(()=>page.locator('#blu-video').evaluate((v:HTMLVideoElement)=>v.readyState)).toBeGreaterThanOrEqual(2);
+  await expect.poll(()=>page.locator('#blu-video').evaluate((v:HTMLVideoElement)=>v.currentTime)).toBeGreaterThan(0);
+  await expect(page.locator('#playground-controls')).toHaveAttribute('inert','');
+  await expect(page.locator('#speed')).toBeDisabled();
+  await expect(page.locator('#background')).toBeDisabled();
+  await expect(page.locator('#gallery-download')).toBeHidden();
+  await expect(page.locator('#runtime-download')).toBeHidden();
+  await select.selectOption('solid/inspect/gourd-bot.riv');
+  await expect(page.locator('#result')).toContainText('Activity contract detected');
+  await expect(page.locator('#blu-video')).toBeHidden();
+  await expect(page.locator('#avatar')).toBeVisible();
+  await expect(page.locator('#speed')).toBeEnabled();
+  await expect(page.getByRole('button',{name:'Thinking',exact:true})).toBeEnabled();
+  await page.getByRole('button',{name:'Thinking',exact:true}).click();
+  await expect(page.locator('#status')).toHaveText('Thinking');
+  expect(requests.some(s=>/\.(glb|blend|fbx|rar)(\?|$)/i.test(s))).toBe(false);
+});

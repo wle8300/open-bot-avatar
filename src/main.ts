@@ -9,6 +9,10 @@ const file = get<HTMLInputElement>('file');
 const canvas = get<HTMLCanvasElement>('avatar');
 const result = get('result');
 const empty = get('empty');
+const video = get<HTMLVideoElement>('blu-video');
+const background = get<HTMLInputElement>('background');
+const controlPanel = get('playground-controls');
+let videoMode = false;
 const states = get('states');
 const stress = get<HTMLButtonElement>('stress');
 const stop = get<HTMLButtonElement>('stop');
@@ -126,10 +130,12 @@ function controls(ready: boolean) {
   stress.disabled = !ready || motion.checked;
   motion.disabled = !ready;
   accentInput.disabled = !ready || !accent;
-  clear.disabled = !player && !ready;
+  speed.disabled = !ready;
+  clear.disabled = !player && !ready && !videoMode;
 }
 function reset() {
   generation++;
+  videoMode=false;video.pause();video.removeAttribute('src');video.load();video.hidden=true;canvas.hidden=false;background.disabled=false;controlPanel.removeAttribute('inert');controlPanel.classList.remove('video-only');
   stopStress();
   binding = null;
   accent = null;
@@ -224,7 +230,14 @@ get('sample').addEventListener('click', () => void loadBundled('gourd-reference-
 const gallery = get<HTMLSelectElement>('gallery');
 const galleryLoad = get<HTMLButtonElement>('gallery-load');
 const galleryDownload = get<HTMLAnchorElement>('gallery-download');
-const galleryFiles = new Set(['openrive-robot.riv','gourd-motion-prototype.riv','gourd-surface-prototype.riv','gourd-solid-prototype.riv']);
+const galleryFiles = new Set(['openrive-robot.riv','gourd-motion-prototype.riv','gourd-surface-prototype.riv','gourd-solid-prototype.riv','solid/inspect/gourd-bot.riv']);
+const expandedGallery = new URLSearchParams(location.search).get('gallery') === 'all';
+if(expandedGallery){get('legacy-samples').hidden=false;for(const value of ['gourd-solid-prototype.riv','gourd-surface-prototype.riv','gourd-motion-prototype.riv','openrive-robot.riv'])gallery.add(new Option(value,value));}
+function loadBlu(){
+  reset();videoMode=true;canvas.hidden=true;empty.hidden=true;video.hidden=false;video.src=new URL('./blu-demo.mp4',document.baseURI).href;video.controls=true;video.muted=true;
+  get('filename').textContent='Blu · recorded demonstration';get('status').textContent='Video';result.textContent='Rendered 3D animation demonstration. Interactive controls are unavailable; the licensed source model is not distributed.';result.dataset.kind='ok';background.disabled=true;controlPanel.setAttribute('inert','');controlPanel.classList.add('video-only');controls(false);void video.play().catch(()=>{});
+}
+video.addEventListener('error',()=>{if(videoMode){result.textContent='The Blu video could not load. Try selecting it again.';result.dataset.kind='error';}});
 const solidRuntime = new Map<string,string>();
 async function populateGallery(){
   const load=async(path:string)=>{const r=await fetch(new URL(path,document.baseURI));return r.ok?await r.json():[];};
@@ -234,6 +247,7 @@ async function populateGallery(){
     for(const item of items){
       if(!/^solid\/inspect\/[a-z-]+\.riv$/.test(item.inspect)||!/^solid\/runtime\/[a-z-]+\.riv$/.test(item.runtime))continue;
       galleryFiles.add(item.inspect);galleryFiles.add(item.runtime);solidRuntime.set(item.inspect,item.runtime);
+      if(!expandedGallery||item.inspect==='solid/inspect/gourd-bot.riv')continue;
       const opt=document.createElement('option');opt.value=item.inspect;opt.textContent=item.name+' · whole-body';group.append(opt);
     }
     if(group.children.length)gallery.append(group);
@@ -243,7 +257,7 @@ async function populateGallery(){
     const group=document.createElement('optgroup');group.label='Original OpenRive gourds';
     for(const item of items){
       if(!/^gourds\/[a-z-]+\.riv$/.test(item.file))continue;
-      galleryFiles.add(item.file);const opt=document.createElement('option');opt.value=item.file;opt.textContent=item.name;group.append(opt);
+      galleryFiles.add(item.file);if(!expandedGallery)continue;const opt=document.createElement('option');opt.value=item.file;opt.textContent=item.name;group.append(opt);
     }gallery.append(group);
   }catch{}
   gallery.disabled=false;
@@ -253,14 +267,15 @@ const runtimeDownload=get<HTMLAnchorElement>('runtime-download');
 const runtimeLoad=get<HTMLButtonElement>('runtime-load');
 gallery.addEventListener('change', () => {
   const valid = galleryFiles.has(gallery.value);
-  galleryLoad.disabled = !valid; galleryDownload.hidden = !valid;
+  const isBlu=gallery.value==='blu-demo.mp4';galleryLoad.disabled = !valid&&!isBlu; galleryDownload.hidden = !valid;
   const runtime=solidRuntime.get(gallery.value);
   runtimeDownload.hidden=!runtime;runtimeLoad.hidden=!runtime;
   if(runtime)runtimeDownload.href='./'+runtime;else runtimeDownload.removeAttribute('href');
   if(valid) galleryDownload.href = './' + gallery.value;
   else galleryDownload.removeAttribute('href');
+  if(!expandedGallery){if(isBlu)loadBlu();else if(valid)void loadBundled(gallery.value);}
 });
-galleryLoad.addEventListener('click', () => {if(galleryFiles.has(gallery.value)) void loadBundled(gallery.value);});
+galleryLoad.addEventListener('click', () => {if(gallery.value==='blu-demo.mp4')loadBlu();else if(galleryFiles.has(gallery.value)) void loadBundled(gallery.value);});
 runtimeLoad.addEventListener('click',()=>{const path=solidRuntime.get(gallery.value);if(path)void loadBundled(path);});
 accentInput.addEventListener('input', () => {if(accent) accent.value = (0xff000000 | Number.parseInt(accentInput.value.slice(1),16)) >>> 0;});
 get<HTMLInputElement>('background').addEventListener('input', (e) => {document.querySelector<HTMLElement>('.canvas-wrap')!.style.backgroundColor = (e.target as HTMLInputElement).value;});
@@ -284,7 +299,8 @@ motion.addEventListener('change', () => {
   controls(!!binding);
 });
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) { stopStress(); player?.pause(); }
+  if (document.hidden) { stopStress(); player?.pause(); video.pause(); }
+  else if(videoMode)void video.play().catch(()=>{});
   else if (!motion.checked && binding && !manual) player?.play('BotAvatarV1');
 });
 window.addEventListener('pagehide', reset);

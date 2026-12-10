@@ -9,12 +9,12 @@ const geometry:Geometry[]=JSON.parse(readFileSync('reference/openrive/gourd-geom
 
 test('all 33 whole-body inspectors preserve face identity and connected orbit silhouettes',async({page})=>{
   test.setTimeout(480_000);
-  await page.goto('/');
+  await page.goto('/?gallery=all');
   const canvas=page.locator('canvas');await canvas.evaluate(c=>{c.style.width='192px';c.style.height='192px';});
   const failures:string[]=[];let worst=1;
   for(const item of entries){
     const g=geometry.find(g=>g.id===item.id)!;
-    await page.getByLabel('OpenRive character gallery').selectOption(item.inspect);
+    await page.getByLabel('Avatar showcase').selectOption(item.inspect);
     await page.getByRole('button',{name:'Load character'}).click();
     await expect(page.locator('#filename')).toHaveText(item.id+'.riv');
     await expect(page.locator('#yaw')).toBeVisible();
@@ -73,10 +73,10 @@ test('all 33 whole-body inspectors preserve face identity and connected orbit si
 
 test('all 33 lean runtime variants survive every ordered 30ms state interruption',async({page})=>{
   test.setTimeout(480_000);
-  await page.goto('/');await page.locator('canvas').evaluate(c=>{c.style.width='192px';c.style.height='192px';});
+  await page.goto('/?gallery=all');await page.locator('canvas').evaluate(c=>{c.style.width='192px';c.style.height='192px';});
   const failures:string[]=[];
   for(const item of entries){
-    await page.getByLabel('OpenRive character gallery').selectOption(item.inspect);
+    await page.getByLabel('Avatar showcase').selectOption(item.inspect);
     await page.getByRole('button',{name:'Load lean runtime'}).click();
     await expect(page.locator('#filename')).toHaveText(item.id+'.riv');
     await expect(page.locator('#orbit-controls')).toBeHidden();

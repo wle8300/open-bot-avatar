@@ -12,3 +12,5 @@
 .inspector button{font-size:12px;padding:8px 12px}
 .canvas-wrap.orbitable{cursor:grab;touch-action:none;user-select:none}
 .canvas-wrap.dragging{cursor:grabbing}
+
+#blu-video{width:100%;height:100%;object-fit:contain;background:#171d2b} #blu-video[hidden],canvas[hidden],.samples[hidden]{display:none}.video-only{opacity:.55}

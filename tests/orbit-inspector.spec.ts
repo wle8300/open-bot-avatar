@@ -2,8 +2,8 @@ import {expect,test} from '@playwright/test';
 
 for(const asset of ['gourd-motion-prototype.riv','gourd-surface-prototype.riv']){
 test(asset+' drag and sliders orbit real authored eye poses, wheel zooms, activity resumes',async({page})=>{
-  await page.goto('/');
-  await page.getByLabel('OpenRive character gallery').selectOption(asset);
+  await page.goto('/?gallery=all');
+  await page.getByLabel('Avatar showcase').selectOption(asset);
   await page.getByRole('button',{name:'Load character'}).click();
   await expect(page.locator('#result')).toContainText('Activity contract detected');
   const canvas=page.locator('canvas'), wrap=page.locator('.canvas-wrap');
@@ -40,7 +40,7 @@ test(asset+' drag and sliders orbit real authored eye poses, wheel zooms, activi
   await expect(page.getByRole('button',{name:'Resume animation'})).toBeHidden();
   await expect.poll(async()=>(await eyes()).count,{timeout:8000}).toBeLessThan(front.count*.05);
   // The standard assets have zoom but are never assumed to support orbit.
-  await page.getByLabel('OpenRive character gallery').selectOption('gourds/gourd-bot.riv');
+  await page.getByLabel('Avatar showcase').selectOption('gourds/gourd-bot.riv');
   await page.getByRole('button',{name:'Load character'}).click();
   await expect(page.locator('#filename')).toHaveText('gourd-bot.riv');
   await expect(page.locator('#orbit-controls')).toBeHidden();
@@ -48,8 +48,8 @@ test(asset+' drag and sliders orbit real authored eye poses, wheel zooms, activi
 });
 
 test(asset+' steep pitch never produces stray opaque pixels outside the body',async({page})=>{
-  await page.goto('/');
-  await page.getByLabel('OpenRive character gallery').selectOption(asset);
+  await page.goto('/?gallery=all');
+  await page.getByLabel('Avatar showcase').selectOption(asset);
   await page.getByRole('button',{name:'Load character'}).click();
   await expect(page.locator('#result')).toContainText('Activity contract detected');
   const canvas=page.locator('canvas');

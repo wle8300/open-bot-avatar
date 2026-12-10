@@ -4,8 +4,8 @@ import {ACTIVITIES} from '../src/contract';
 for (const asset of ['gourd-motion-prototype.riv','gourd-surface-prototype.riv','gourd-solid-prototype.riv']) {
 test(asset+' motion prototype: listening scale, blink, back-face, interrupted state changes',async({page})=>{
   test.setTimeout(50_000);
-  await page.goto('/');
-  await page.getByLabel('OpenRive character gallery').selectOption(asset);
+  await page.goto('/?gallery=all');
+  await page.getByLabel('Avatar showcase').selectOption(asset);
   await page.getByRole('button',{name:'Load character'}).click();
   await expect(page.locator('#result')).toContainText('Activity contract detected');
   await expect(page.locator('#filename')).toHaveText(asset);

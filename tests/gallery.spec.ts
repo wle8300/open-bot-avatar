@@ -4,8 +4,8 @@ import { ACTIVITIES } from '../src/contract';
 const gallery: {id:string;name:string;color:string;file:string}[] = JSON.parse(readFileSync('public/gourds/index.json','utf8'));
 
 test('OpenRive robot visibly changes pose; first enum value is reachable', async ({page}) => {
-  await page.goto('/');
-  await page.getByLabel('OpenRive character gallery').selectOption('openrive-robot.riv');
+  await page.goto('/?gallery=all');
+  await page.getByLabel('Avatar showcase').selectOption('openrive-robot.riv');
   await page.getByRole('button',{name:'Load character'}).click();
   await expect(page.locator('#filename')).toHaveText('openrive-robot.riv');
   const eyes = () => page.locator('canvas').evaluate((c:HTMLCanvasElement) => {
@@ -24,12 +24,12 @@ test('OpenRive robot visibly changes pose; first enum value is reachable', async
 
 test('all 33 Gourd silhouettes load and survive every ordered rapid transition', async ({page}) => {
   test.setTimeout(420_000);
-  await page.goto('/');
+  await page.goto('/?gallery=all');
   const failures:string[]=[];
   // Stress at a realistic 192-pixel avatar size, keeping the Mac responsive.
   await page.locator('canvas').evaluate(c=>{c.style.width='192px';c.style.height='192px';});
   for(const entry of gallery){
-    await page.getByLabel('OpenRive character gallery').selectOption(entry.file);
+    await page.getByLabel('Avatar showcase').selectOption(entry.file);
     await page.getByRole('button',{name:'Load character'}).click();
     await expect(page.locator('#filename')).toHaveText(entry.id+'.riv');
     await expect(page.locator('#result')).toContainText('Activity contract detected');
@@ -73,8 +73,8 @@ test('all 33 Gourd silhouettes load and survive every ordered rapid transition',
 });
 
 test('Gourd optional accent updates actual pixels without changing avatar', async ({page}) => {
-  await page.goto('/');
-  await page.getByLabel('OpenRive character gallery').selectOption('gourds/gourd-bot.riv');
+  await page.goto('/?gallery=all');
+  await page.getByLabel('Avatar showcase').selectOption('gourds/gourd-bot.riv');
   await page.getByRole('button',{name:'Load character'}).click();
   await expect(page.locator('#filename')).toHaveText('gourd-bot.riv');
   const input=page.getByLabel('Avatar accent color (optional)');
@@ -92,11 +92,11 @@ test('Gourd optional accent updates actual pixels without changing avatar', asyn
 test('idle artwork empirically matches canonical SVG-derived silhouette and cutout eyes', async ({page}) => {
   test.setTimeout(120_000);
   const geometry: {id:string;body:{closed:boolean;verts:{x:number;y:number;inRotation:number;inDistance:number;outRotation:number;outDistance:number}[]}[];eyes:{x:number;y:number;w:number;h:number}[]}[] = JSON.parse(readFileSync('reference/openrive/gourd-geometry.json','utf8'));
-  await page.goto('/');
+  await page.goto('/?gallery=all');
   const failures:string[]=[];
   let worst=1;
   for(const g of geometry){
-    await page.getByLabel('OpenRive character gallery').selectOption('gourds/'+g.id+'.riv');
+    await page.getByLabel('Avatar showcase').selectOption('gourds/'+g.id+'.riv');
     await page.getByRole('button',{name:'Load character'}).click();
     await expect(page.locator('#filename')).toHaveText(g.id+'.riv');
     await page.waitForTimeout(80);
