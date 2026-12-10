@@ -1,0 +1,200 @@
+[
+  {
+    "id": "gourd-bot",
+    "name": "Gourd Bot",
+    "color": "#E0B701",
+    "file": "gourds/gourd-bot.riv"
+  },
+  {
+    "id": "field-pumpkin",
+    "name": "Field pumpkin",
+    "color": "#FF6B57",
+    "file": "gourds/field-pumpkin.riv"
+  },
+  {
+    "id": "cinderella",
+    "name": "Cinderella",
+    "color": "#FF9F1C",
+    "file": "gourds/cinderella.riv"
+  },
+  {
+    "id": "jarrahdale",
+    "name": "Jarrahdale",
+    "color": "#FFD23F",
+    "file": "gourds/jarrahdale.riv"
+  },
+  {
+    "id": "jack-be-little",
+    "name": "Jack Be Little",
+    "color": "#C3E44A",
+    "file": "gourds/jack-be-little.riv"
+  },
+  {
+    "id": "atlantic-giant",
+    "name": "Atlantic Giant",
+    "color": "#4CD38A",
+    "file": "gourds/atlantic-giant.riv"
+  },
+  {
+    "id": "cheese-wheel",
+    "name": "Cheese wheel",
+    "color": "#2EC4B6",
+    "file": "gourds/cheese-wheel.riv"
+  },
+  {
+    "id": "fairytale",
+    "name": "Fairytale",
+    "color": "#3BB5FF",
+    "file": "gourds/fairytale.riv"
+  },
+  {
+    "id": "kabocha",
+    "name": "Kabocha",
+    "color": "#5B8CFF",
+    "file": "gourds/kabocha.riv"
+  },
+  {
+    "id": "buttercup",
+    "name": "Buttercup",
+    "color": "#8C6BFF",
+    "file": "gourds/buttercup.riv"
+  },
+  {
+    "id": "turks-turban",
+    "name": "Turk's turban",
+    "color": "#C774F0",
+    "file": "gourds/turks-turban.riv"
+  },
+  {
+    "id": "acorn",
+    "name": "Acorn",
+    "color": "#FF6FB5",
+    "file": "gourds/acorn.riv"
+  },
+  {
+    "id": "sweet-dumpling",
+    "name": "Sweet dumpling",
+    "color": "#FF8FA3",
+    "file": "gourds/sweet-dumpling.riv"
+  },
+  {
+    "id": "carnival",
+    "name": "Carnival",
+    "color": "#E2483D",
+    "file": "gourds/carnival.riv"
+  },
+  {
+    "id": "pattypan",
+    "name": "Pattypan",
+    "color": "#F2A65A",
+    "file": "gourds/pattypan.riv"
+  },
+  {
+    "id": "gold-nugget",
+    "name": "Gold nugget",
+    "color": "#7ED957",
+    "file": "gourds/gold-nugget.riv"
+  },
+  {
+    "id": "red-kuri",
+    "name": "Red kuri",
+    "color": "#00A6A6",
+    "file": "gourds/red-kuri.riv"
+  },
+  {
+    "id": "apple-gourd",
+    "name": "Apple gourd",
+    "color": "#3A7BD5",
+    "file": "gourds/apple-gourd.riv"
+  },
+  {
+    "id": "pear-gourd",
+    "name": "Pear gourd",
+    "color": "#6C4AB6",
+    "file": "gourds/pear-gourd.riv"
+  },
+  {
+    "id": "nest-egg",
+    "name": "Nest egg",
+    "color": "#B8336A",
+    "file": "gourds/nest-egg.riv"
+  },
+  {
+    "id": "orange-ball",
+    "name": "Orange ball",
+    "color": "#9AD1D4",
+    "file": "gourds/orange-ball.riv"
+  },
+  {
+    "id": "crown-of-thorns",
+    "name": "Crown of thorns",
+    "color": "#FF6B57",
+    "file": "gourds/crown-of-thorns.riv"
+  },
+  {
+    "id": "warted",
+    "name": "Warted",
+    "color": "#FF9F1C",
+    "file": "gourds/warted.riv"
+  },
+  {
+    "id": "galeux",
+    "name": "Peanut pumpkin",
+    "color": "#FFD23F",
+    "file": "gourds/galeux.riv"
+  },
+  {
+    "id": "chioggia",
+    "name": "Sea pumpkin",
+    "color": "#C3E44A",
+    "file": "gourds/chioggia.riv"
+  },
+  {
+    "id": "kettle-gourd",
+    "name": "Kettle gourd",
+    "color": "#4CD38A",
+    "file": "gourds/kettle-gourd.riv"
+  },
+  {
+    "id": "birdhouse",
+    "name": "Birdhouse gourd",
+    "color": "#2EC4B6",
+    "file": "gourds/birdhouse.riv"
+  },
+  {
+    "id": "canteen",
+    "name": "Canteen gourd",
+    "color": "#3BB5FF",
+    "file": "gourds/canteen.riv"
+  },
+  {
+    "id": "bushel",
+    "name": "Bushel gourd",
+    "color": "#5B8CFF",
+    "file": "gourds/bushel.riv"
+  },
+  {
+    "id": "spinning-top",
+    "name": "Spinning top",
+    "color": "#8C6BFF",
+    "file": "gourds/spinning-top.riv"
+  },
+  {
+    "id": "winter-melon",
+    "name": "Winter melon",
+    "color": "#C774F0",
+    "file": "gourds/winter-melon.riv"
+  },
+  {
+    "id": "gem-squash",
+    "name": "Gem squash",
+    "color": "#FF6FB5",
+    "file": "gourds/gem-squash.riv"
+  },
+  {
+    "id": "mouse-melon",
+    "name": "Mouse melon",
+    "color": "#FF8FA3",
+    "file": "gourds/mouse-melon.riv"
+  }
+]

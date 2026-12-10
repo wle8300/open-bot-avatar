@@ -1,0 +1,19 @@
+# OpenRive authoring profile
+
+The open authoring path uses the MIT-licensed OpenRive project, pinned for reproducibility at [55775067f358f85e30d2ffca7550e71a9bc17543](https://github.com/UpstandPlatform/OpenRive/tree/55775067f358f85e30d2ffca7550e71a9bc17543). The reference robot is independently authored in RML; each Gourd is newly compiled from the original Gourd Bot silhouette and idle-eye geometry (not from an official Rive export). The runtime remains the MIT-licensed Rive canvas-lite player.
+
+## Reproduce the files
+
+1. Clone OpenRive and check out the pinned commit. Install its core dependencies using the Bun version required by that checkout (or use a minimal isolated install of its `nanoid` dependency for the core import/export modules).
+2. In this repo, run `bun tools/author-openrive.ts /path/to/OpenRive`.
+3. The generator writes 33 Gourd authoring files under `reference/openrive/gourds/`, their downloadable .riv files and gallery manifest under `public/gourds/`, and the new robot to `public/openrive-robot.riv`.
+
+The generator uses OpenRive's module API, not its GUI, and does not require an account. The pinned RML reader/writer drops an explicitly authored enum comparison to index zero as a default property, preventing the first enum activity from being reached in the runtime. The generator explicitly sets that value in the new document model before writing. The browser test verifies that the robot actually reaches its inactive eye pose, not just the selected button label. Visual editor support for editing enum properties is not yet independently verified.
+
+## Gourd authoring
+
+The 33 silhouettes include the main logo character plus all current species. Body curves are the original geometry sampled from Gourd's SVG recipes, with genuine transparent eye holes. The new rig has nine looping activities and all ordered pair transitions, early exit enabled. Each avatar has a theme-bound `accent` color. The default colors are illustrative; Gourd's existing per-Bot and theme palette remains the authority when migration is eventually approved.
+
+These are candidate replacement files only. **Do not delete or replace Gourd Bot's SVG implementation until separate native and web visual, interaction, performance and accessibility checks pass and the owner intentionally approves migration.**
+
+The original official Rive free-plan test asset remains separately available and unchanged, including its splash screen. No existing export has been modified to remove a watermark.

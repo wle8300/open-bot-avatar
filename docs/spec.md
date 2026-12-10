@@ -55,7 +55,7 @@ Rive documents [data-bound enums](https://rive.app/blog/getting-started-with-dat
 
 ## Creator playground (developer preview)
 
-The standalone [avatar playground](../README.md) is the first implementation milestone: local file selection, nine state buttons, adjustable rapid interruption test, and readable diagnostics. A free-plan reference binary (with Rive splash) is included; full conformance remains pending.
+The standalone [avatar playground](../README.md) is the first implementation milestone: local file selection, nine state buttons, adjustable rapid interruption test, and readable diagnostics. A free-plan reference binary (with Rive splash) and independently authored [OpenRive candidates](../reference/openrive/README.md) are included. Tooling is not normative; a new file must meet the contract and use its legitimate authoring/export route. Native conformance remains pending.
 
 ## Empirical conformance gate
 

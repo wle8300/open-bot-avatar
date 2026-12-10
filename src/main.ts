@@ -1,4 +1,4 @@
-import { Rive, RuntimeLoader, Layout, Fit, Alignment, type ViewModelInstanceEnum } from '@rive-app/canvas-lite';
+import { Rive, RuntimeLoader, Layout, Fit, Alignment, type ViewModelInstanceColor, type ViewModelInstanceEnum } from '@rive-app/canvas-lite';
 import wasm from '@rive-app/canvas-lite/rive.wasm?url';
 import { ACTIVITIES, LABELS, validateFile, validateEnum, type Activity } from './contract';
 import './style.css';
@@ -18,6 +18,8 @@ const speed = get<HTMLInputElement>('speed');
 const log = get('log');
 let player: Rive | undefined;
 let binding: ViewModelInstanceEnum | null = null;
+let accent: ViewModelInstanceColor | null = null;
+const accentInput = get<HTMLInputElement>('accent');
 let activity: Activity = 'idle';
 let generation = 0;
 let interval: number | undefined;
@@ -54,12 +56,14 @@ function controls(ready: boolean) {
   buttons.forEach(b => b.disabled = !ready);
   stress.disabled = !ready || motion.checked;
   motion.disabled = !ready;
+  accentInput.disabled = !ready || !accent;
   clear.disabled = !player && !ready;
 }
 function reset() {
   generation++;
   stopStress();
   binding = null;
+  accent = null;
   player?.cleanup();
   player = undefined;
   canvas.getContext('2d')?.clearRect(0, 0, canvas.width, canvas.height);
@@ -109,6 +113,8 @@ async function loadAvatar(selected: File) {
           current.bindViewModelInstance(vm);
           current.volume = 0;
           binding = prop;
+          accent = vm.color('accent');
+          if (accent) accentInput.value = '#' + (accent.value & 0xffffff).toString(16).padStart(6, '0');
           current.resizeDrawingSurfaceToCanvas();
           current.play();
           if (motion.checked) requestAnimationFrame(() => { if (generation === token && motion.checked) current.pause(); });
@@ -125,15 +131,36 @@ async function loadAvatar(selected: File) {
     clear.disabled = false;
   } catch (error) { if (generation === token) fail(error instanceof Error ? error.message : 'Could not load file.'); }
 }
-get('sample').addEventListener('click', async () => {
+async function loadBundled(path: string) {
   const token = ++generation;
   try {
-    const response = await fetch(new URL('./gourd-reference-avatar.riv', document.baseURI));
+    const response = await fetch(new URL('./' + path, document.baseURI));
     if (!response.ok) throw Error('Reference avatar is unavailable.');
     const blob = await response.blob();
-    if (token === generation) await loadAvatar(new File([blob], 'gourd-reference-avatar.riv'));
+    if (token === generation) await loadAvatar(new File([blob], path.split('/').at(-1)!));
   } catch (error) { if (token === generation) fail(error instanceof Error ? error.message : 'Reference could not load.'); }
+}
+get('sample').addEventListener('click', () => void loadBundled('gourd-reference-avatar.riv'));
+const gallery = get<HTMLSelectElement>('gallery');
+const galleryLoad = get<HTMLButtonElement>('gallery-load');
+const galleryDownload = get<HTMLAnchorElement>('gallery-download');
+const galleryFiles = new Set(['openrive-robot.riv']);
+void fetch(new URL('./gourds/index.json',document.baseURI)).then(r => r.json()).then((items: {file:string;name:string}[]) => {
+  for(const item of items){
+    if(!/^gourds\/[a-z-]+\.riv$/.test(item.file)) continue;
+    galleryFiles.add(item.file);
+    const opt = document.createElement('option'); opt.value = item.file; opt.textContent = item.name; gallery.append(opt);
+  }
+}).catch(()=>{}).finally(()=>{gallery.disabled = false;});
+gallery.addEventListener('change', () => {
+  const valid = galleryFiles.has(gallery.value);
+  galleryLoad.disabled = !valid; galleryDownload.hidden = !valid;
+  if(valid) galleryDownload.href = './' + gallery.value;
+  else galleryDownload.removeAttribute('href');
 });
+galleryLoad.addEventListener('click', () => {if(galleryFiles.has(gallery.value)) void loadBundled(gallery.value);});
+accentInput.addEventListener('input', () => {if(accent) accent.value = (0xff000000 | Number.parseInt(accentInput.value.slice(1),16)) >>> 0;});
+get<HTMLInputElement>('background').addEventListener('input', (e) => {document.querySelector<HTMLElement>('.canvas-wrap')!.style.backgroundColor = (e.target as HTMLInputElement).value;});
 clear.addEventListener('click', () => { reset(); result.textContent = 'Avatar removed. Choose another .riv file.'; result.dataset.kind = ''; });
 speed.addEventListener('input', () => { get('interval').textContent = speed.value + ' ms'; if (interval !== undefined) { stopStress(); startStress(); } });
 function startStress() {
