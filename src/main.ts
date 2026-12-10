@@ -1,0 +1,160 @@
+import { Rive, RuntimeLoader, Layout, Fit, Alignment, type ViewModelInstanceEnum } from '@rive-app/canvas-lite';
+import wasm from '@rive-app/canvas-lite/rive.wasm?url';
+import { ACTIVITIES, LABELS, validateFile, validateEnum, type Activity } from './contract';
+import './style.css';
+
+RuntimeLoader.setWasmUrl(wasm);
+const get = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+const file = get<HTMLInputElement>('file');
+const canvas = get<HTMLCanvasElement>('avatar');
+const result = get('result');
+const empty = get('empty');
+const states = get('states');
+const stress = get<HTMLButtonElement>('stress');
+const stop = get<HTMLButtonElement>('stop');
+const clear = get<HTMLButtonElement>('clear');
+const motion = get<HTMLInputElement>('motion');
+const speed = get<HTMLInputElement>('speed');
+const log = get('log');
+let player: Rive | undefined;
+let binding: ViewModelInstanceEnum | null = null;
+let activity: Activity = 'idle';
+let generation = 0;
+let interval: number | undefined;
+const resize = new ResizeObserver(() => { if (binding) player?.resizeDrawingSurfaceToCanvas(); });
+resize.observe(canvas);
+const buttons = ACTIVITIES.map(value => {
+  const button = document.createElement('button');
+  button.textContent = LABELS[value];
+  button.dataset.activity = value;
+  button.disabled = true;
+  button.setAttribute('aria-pressed', String(value === activity));
+  button.addEventListener('click', () => { stopStress(); setActivity(value); });
+  states.append(button);
+  return button;
+});
+function setActivity(next: Activity) {
+  if (!binding || next === activity) return;
+  binding.value = next;
+  activity = next;
+  get('status').textContent = LABELS[next];
+  for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.activity === next));
+  const row = document.createElement('li');
+  row.textContent = new Date().toISOString().slice(11, 23) + ' · ' + LABELS[next];
+  log.prepend(row);
+  while (log.children.length > 16) log.lastElementChild?.remove();
+}
+function stopStress() {
+  if (interval !== undefined) window.clearInterval(interval);
+  interval = undefined;
+  stop.disabled = true;
+  stress.disabled = !binding || motion.checked;
+}
+function controls(ready: boolean) {
+  buttons.forEach(b => b.disabled = !ready);
+  stress.disabled = !ready || motion.checked;
+  motion.disabled = !ready;
+  clear.disabled = !player && !ready;
+}
+function reset() {
+  generation++;
+  stopStress();
+  binding = null;
+  player?.cleanup();
+  player = undefined;
+  canvas.getContext('2d')?.clearRect(0, 0, canvas.width, canvas.height);
+  activity = 'idle';
+  get('status').textContent = LABELS.idle;
+  get('filename').textContent = 'No avatar loaded';
+  empty.hidden = false;
+  log.replaceChildren();
+  motion.checked = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.activity === 'idle')));
+  controls(false);
+}
+function fail(message: string) {
+  reset();
+  result.textContent = message;
+  result.dataset.kind = 'error';
+}
+file.addEventListener('change', async () => {
+  const selected = file.files?.[0];
+  file.value = '';
+  if (selected) await loadAvatar(selected);
+});
+async function loadAvatar(selected: File) {
+  reset();
+  const token = generation;
+  try {
+    validateFile(selected.name, selected.size);
+    result.textContent = 'Inspecting Rive file…';
+    result.dataset.kind = '';
+    const buffer = await selected.arrayBuffer();
+    if (token !== generation) return;
+    if (new TextDecoder().decode(buffer.slice(0, 4)) !== 'RIVE') throw Error('Not a valid Rive file header.');
+    let current: Rive;
+    current = new Rive({
+      buffer, canvas, artboard: 'BotAvatar', stateMachine: 'BotAvatarV1', autoplay: false,
+      layout: new Layout({ fit: Fit.Contain, alignment: Alignment.Center }),
+      enableRiveAssetCDN: false, shouldDisableRiveListeners: true, shouldDisableGamepad: true,
+      onLoad: () => {
+        if (generation !== token) return;
+        try {
+          const artboard = current.contents.artboards?.find(a => a.name === 'BotAvatar');
+          if (!artboard?.stateMachines.some(s => s.name === 'BotAvatarV1')) throw Error('Missing BotAvatar artboard or BotAvatarV1 state machine.');
+          const vm = current.viewModelByName('BotAvatarV1')?.defaultInstance();
+          const prop = vm?.enum('activity');
+          if (!vm || !prop) throw Error('Missing BotAvatarV1 default View Model or activity enum.');
+          validateEnum(prop.values, prop.value);
+          current.bindViewModelInstance(vm);
+          current.volume = 0;
+          binding = prop;
+          current.resizeDrawingSurfaceToCanvas();
+          current.play();
+          if (motion.checked) requestAnimationFrame(() => { if (generation === token && motion.checked) current.pause(); });
+          get('filename').textContent = selected.name;
+          empty.hidden = true;
+          result.textContent = 'Activity contract detected. Free Rive exports may show a brief splash. Test all states and inspect the motion.';
+          result.dataset.kind = 'ok';
+          controls(true);
+        } catch (error) { fail(error instanceof Error ? error.message : 'Invalid avatar contract.'); }
+      },
+      onLoadError: () => { if (generation === token) fail('Could not load the Rive file or its required BotAvatar / BotAvatarV1 contract.'); },
+    });
+    player = current;
+    clear.disabled = false;
+  } catch (error) { if (generation === token) fail(error instanceof Error ? error.message : 'Could not load file.'); }
+}
+get('sample').addEventListener('click', async () => {
+  const token = ++generation;
+  try {
+    const response = await fetch(new URL('./gourd-reference-avatar.riv', document.baseURI));
+    if (!response.ok) throw Error('Reference avatar is unavailable.');
+    const blob = await response.blob();
+    if (token === generation) await loadAvatar(new File([blob], 'gourd-reference-avatar.riv'));
+  } catch (error) { if (token === generation) fail(error instanceof Error ? error.message : 'Reference could not load.'); }
+});
+clear.addEventListener('click', () => { reset(); result.textContent = 'Avatar removed. Choose another .riv file.'; result.dataset.kind = ''; });
+speed.addEventListener('input', () => { get('interval').textContent = speed.value + ' ms'; if (interval !== undefined) { stopStress(); startStress(); } });
+function startStress() {
+  if (!binding || motion.checked) return;
+  let index = 0;
+  const sequence: Activity[] = ACTIVITIES.flatMap(from => ACTIVITIES.filter(to => to !== from).flatMap(to => [from, to]));
+  stress.disabled = true;
+  stop.disabled = false;
+  interval = window.setInterval(() => setActivity(sequence[index++ % sequence.length]!), Number(speed.value));
+}
+stress.addEventListener('click', startStress);
+stop.addEventListener('click', stopStress);
+motion.addEventListener('change', () => {
+  stopStress();
+  if (motion.checked) player?.pause();
+  else player?.play();
+  controls(!!binding);
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { stopStress(); player?.pause(); }
+  else if (!motion.checked && binding) player?.play();
+});
+window.addEventListener('pagehide', reset);
+reset();

@@ -1,0 +1,25 @@
+{
+  "name": "open-bot-avatar",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "packageManager": "pnpm@10.34.6",
+  "engines": {"node": ">=22.13"},
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 4176 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4176 --strictPort",
+    "typecheck": "tsc -p .",
+    "test": "vitest run tests/contract.test.ts",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {"@rive-app/canvas-lite": "2.57.1"},
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}

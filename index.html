@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src 'self' ws://127.0.0.1:4176; img-src 'self' data: blob:; font-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Open Bot Avatar · Playground</title>
+</head>
+<body>
+<main>
+<header><span class="brand">Open Bot Avatar</span><span class="badge">Developer preview · v0.1</span></header>
+<h1>Bring your avatar to life.</h1>
+<p class="intro">Load a Rive avatar and see how it responds to Bot activity. Your file stays on this device.</p>
+<section class="workspace" aria-label="Avatar preview and controls">
+<div class="stage">
+<div class="stage-top"><span id="filename">No avatar loaded</span><span id="status">Idle</span></div>
+<div class="canvas-wrap"><canvas id="avatar" width="512" height="512" aria-label="Avatar animation preview" role="img"></canvas><p id="empty">Upload a .riv file to get started.</p></div>
+<div class="upload"><label for="file">Choose .riv file</label><input id="file" type="file" accept=".riv,application/octet-stream"><button id="clear" disabled>Remove</button></div>
+<div class="samples"><button id="sample" type="button">Try reference avatar</button><a href="./gourd-reference-avatar.riv" download>Download .riv</a></div>
+<p id="result" role="status" aria-live="polite">Files must implement the Open Bot Avatar Spec. Max 5 MB.</p>
+</div>
+<div class="controls">
+<h2>Activity states</h2><p>Switch anytime, including mid-transition.</p>
+<div id="states" class="states" aria-label="Activity state"></div>
+<hr>
+<h2>Motion stress test</h2>
+<p>Try rapid interruptions between states. Watch for jumps or outdated transitions.</p>
+<label for="speed">Switch interval <output id="interval">80 ms</output></label>
+<input id="speed" type="range" min="30" max="500" step="10" value="80">
+<div class="actions"><button id="stress" disabled>Run stress test</button><button id="stop" disabled>Stop</button></div>
+<label class="toggle"><input id="motion" type="checkbox" disabled> Reduced motion (freeze preview)</label>
+<details><summary>Transition log</summary><ol id="log" aria-label="Recent state changes"></ol></details>
+</div>
+</section>
+<footer>Preview, not certification. Only use your own files in this standalone test. Visual continuity must still be assessed manually.</footer>
+</main>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
