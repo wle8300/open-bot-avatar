@@ -1,0 +1,916 @@
+<Rive version="1" kind="fragment">
+<Artboard name="BotAvatar" id="0:2" width="512" height="512" defaultStateMachineId="0:3" viewModelId="0:10">
+<Node name="Character rig" id="0:5" x="256" y="256">
+<Shape name="Original Gourd silhouette" id="0:6">
+<PointsPath isClosed="true">
+<CubicDetachedVertex x="0" y="-151.552" inRotation="3.14159" inDistance="2.048" outRotation="0" outDistance="2.048"/>
+<CubicDetachedVertex x="6.144" y="-151.04" inRotation="3.14159" inDistance="2.048" outRotation="0.32175" outDistance="1.61909"/>
+<CubicDetachedVertex x="11.776" y="-149.504" inRotation="-2.89661" inDistance="2.11103" outRotation="0.46365" outDistance="2.28973"/>
+<CubicDetachedVertex x="17.408" y="-146.944" inRotation="-2.67794" inDistance="2.28973" outRotation="0.7854" outDistance="2.17223"/>
+<CubicDetachedVertex x="22.528" y="-142.848" inRotation="-2.35619" inDistance="2.17223" outRotation="0.6435" outDistance="2.56"/>
+<CubicDetachedVertex x="27.648" y="-137.728" inRotation="-2.2143" inDistance="2.56" outRotation="1.03038" outDistance="2.98545"/>
+<CubicDetachedVertex x="31.744" y="-130.048" inRotation="-1.8491" inDistance="3.72742" outRotation="1.24905" outDistance="3.23817"/>
+<CubicDetachedVertex x="34.304" y="-118.272" inRotation="-1.68145" inDistance="4.63636" outRotation="1.46014" outDistance="4.63636"/>
+<CubicDetachedVertex x="34.816" y="-102.912" inRotation="-2.03444" inDistance="2.28973" outRotation="1.19029" outDistance="2.7572"/>
+<CubicDetachedVertex x="39.936" y="-103.936" inRotation="2.89661" inDistance="2.11103" outRotation="-0.32175" outDistance="1.61909"/>
+<CubicDetachedVertex x="45.568" y="-105.984" inRotation="2.89661" inDistance="2.11103" outRotation="-0.32175" outDistance="1.61909"/>
+<CubicDetachedVertex x="51.2" y="-108.032" inRotation="2.89661" inDistance="2.11103" outRotation="-0.24498" outDistance="2.11103"/>
+<CubicDetachedVertex x="56.832" y="-109.568" inRotation="2.89661" inDistance="2.11103" outRotation="0" outDistance="2.048"/>
+<CubicDetachedVertex x="62.976" y="-110.08" inRotation="3.14159" inDistance="2.048" outRotation="-0.24498" outDistance="2.11103"/>
+<CubicDetachedVertex x="68.608" y="-111.104" inRotation="2.81984" inDistance="1.61909" outRotation="0" outDistance="2.048"/>
+<CubicDetachedVertex x="74.752" y="-111.104" inRotation="3.14159" inDistance="2.048" outRotation="0" outDistance="2.048"/>
+<CubicDetachedVertex x="80.896" y="-111.104" inRotation="3.14159" inDistance="2.048" outRotation="0" outDistance="2.048"/>
+<CubicDetachedVertex x="87.04" y="-110.592" inRotation="-2.89661" inDistance="2.11103" outRotation="0" outDistance="2.56"/>
+<CubicDetachedVertex x="93.696" y="-110.08" inRotation="-2.89661" inDistance="2.11103" outRotation="0" outDistance="2.048"/>
+<CubicDetachedVertex x="99.84" y="-109.568" inRotation="3.14159" inDistance="2.048" outRotation="0.1974" outDistance="2.6107"/>
+<CubicDetachedVertex x="106.496" y="-108.544" inRotation="-2.89661" inDistance="2.11103" outRotation="0.1974" outDistance="2.6107"/>
+<CubicDetachedVertex x="113.664" y="-107.52" inRotation="-2.9442" inDistance="2.6107" outRotation="0.24498" outDistance="2.11103"/>
+<CubicDetachedVertex x="120.32" y="-105.984" inRotation="-2.9442" inDistance="2.6107" outRotation="0.24498" outDistance="2.11103"/>
+<CubicDetachedVertex x="126.976" y="-103.936" inRotation="-2.89661" inDistance="2.11103" outRotation="0.24498" outDistance="2.11103"/>
+<CubicDetachedVertex x="133.632" y="-101.888" inRotation="-2.89661" inDistance="2.11103" outRotation="0.38051" outDistance="2.7572"/>
+<CubicDetachedVertex x="140.288" y="-98.816" inRotation="-2.67794" inDistance="2.28973" outRotation="0.24498" outDistance="2.11103"/>
+<CubicDetachedVertex x="146.432" y="-95.744" inRotation="-2.49809" inDistance="2.56" outRotation="0.38051" outDistance="2.7572"/>
+<CubicDetachedVertex x="153.088" y="-92.672" inRotation="-2.76109" inDistance="2.7572" outRotation="0.46365" outDistance="2.28973"/>
+<CubicDetachedVertex x="161.28" y="-90.112" inRotation="-2.81984" inDistance="3.23817" outRotation="0.38051" outDistance="2.7572"/>
+<CubicDetachedVertex x="169.472" y="-87.04" inRotation="-2.81984" inDistance="3.23817" outRotation="0.38051" outDistance="2.7572"/>
+<CubicDetachedVertex x="177.152" y="-83.968" inRotation="-2.76109" inDistance="2.7572" outRotation="0.54042" outDistance="2.98545"/>
+<CubicDetachedVertex x="184.832" y="-79.36" inRotation="-2.60117" inDistance="2.98545" outRotation="0.6435" outDistance="2.56"/>
+<CubicDetachedVertex x="191.488" y="-74.752" inRotation="-2.49809" inDistance="2.56" outRotation="0.6435" outDistance="2.56"/>
+<CubicDetachedVertex x="198.144" y="-69.632" inRotation="-2.49809" inDistance="2.56" outRotation="0.7854" outDistance="2.89631"/>
+<CubicDetachedVertex x="203.264" y="-63.488" inRotation="-2.2143" inDistance="2.56" outRotation="0.9273" outDistance="2.56"/>
+<CubicDetachedVertex x="208.384" y="-57.344" inRotation="-2.2143" inDistance="2.56" outRotation="1.03038" outDistance="2.98545"/>
+<CubicDetachedVertex x="212.48" y="-50.688" inRotation="-2.03444" inDistance="2.28973" outRotation="1.03038" outDistance="2.98545"/>
+<CubicDetachedVertex x="215.552" y="-43.008" inRotation="-1.76819" inDistance="2.6107" outRotation="1.10715" outDistance="2.28973"/>
+<CubicDetachedVertex x="218.624" y="-35.84" inRotation="-1.9513" inDistance="2.7572" outRotation="1.3734" outDistance="2.6107"/>
+<CubicDetachedVertex x="220.672" y="-28.16" inRotation="-1.76819" inDistance="2.6107" outRotation="1.3734" outDistance="2.6107"/>
+<CubicDetachedVertex x="221.696" y="-20.48" inRotation="-1.76819" inDistance="2.6107" outRotation="1.5708" outDistance="2.56"/>
+<CubicDetachedVertex x="222.208" y="-12.8" inRotation="-1.5708" inDistance="2.56" outRotation="1.5708" outDistance="3.072"/>
+<CubicDetachedVertex x="222.208" y="-4.608" inRotation="-1.5708" inDistance="2.56" outRotation="1.76819" outDistance="2.6107"/>
+<CubicDetachedVertex x="221.184" y="3.072" inRotation="-1.5708" inDistance="2.56" outRotation="1.76819" outDistance="2.6107"/>
+<CubicDetachedVertex x="219.648" y="10.752" inRotation="-1.3734" inDistance="2.6107" outRotation="1.76819" outDistance="2.6107"/>
+<CubicDetachedVertex x="218.112" y="18.432" inRotation="-1.5708" inDistance="2.56" outRotation="1.5708" outDistance="2.56"/>
+<CubicDetachedVertex x="219.648" y="26.112" inRotation="-1.76819" inDistance="2.6107" outRotation="1.3734" outDistance="2.6107"/>
+<CubicDetachedVertex x="221.184" y="34.304" inRotation="-1.73594" inDistance="3.11437" outRotation="1.5708" outDistance="2.56"/>
+<CubicDetachedVertex x="222.208" y="41.984" inRotation="-1.76819" inDistance="2.6107" outRotation="1.5708" outDistance="2.56"/>
+<CubicDetachedVertex x="222.208" y="49.664" inRotation="-1.5708" inDistance="2.56" outRotation="1.5708" outDistance="2.56"/>
+<CubicDetachedVertex x="221.696" y="57.856" inRotation="-1.5708" inDistance="2.56" outRotation="1.76819" outDistance="2.6107"/>
+<CubicDetachedVertex x="220.672" y="65.536" inRotation="-1.3734" inDistance="2.6107" outRotation="1.76819" outDistance="2.6107"/>
+<CubicDetachedVertex x="218.624" y="73.216" inRotation="-1.3734" inDistance="2.6107" outRotation="1.9513" outDistance="2.7572"/>
+<CubicDetachedVertex x="215.552" y="80.384" inRotation="-1.19029" inDistance="2.7572" outRotation="1.76819" outDistance="2.6107"/>
+<CubicDetachedVertex x="212.48" y="87.552" inRotation="-0.92729" inDistance="2.56" outRotation="1.9513" outDistance="2.7572"/>
+<CubicDetachedVertex x="208.384" y="94.208" inRotation="-0.92729" inDistance="2.56" outRotation="2.11122" outDistance="2.98545"/>
+<CubicDetachedVertex x="203.264" y="100.864" inRotation="-0.92729" inDistance="2.56" outRotation="2.2143" outDistance="2.56"/>
+<CubicDetachedVertex x="198.144" y="107.008" inRotation="-0.7854" inDistance="2.89631" outRotation="2.49809" outDistance="2.56"/>
+<CubicDetachedVertex x="191.488" y="112.128" inRotation="-0.6435" inDistance="2.56" outRotation="2.49809" outDistance="2.56"/>
+<CubicDetachedVertex x="184.832" y="116.736" inRotation="-0.6435" inDistance="2.56" outRotation="2.60117" outDistance="2.98545"/>
+<CubicDetachedVertex x="177.152" y="120.832" inRotation="-0.38051" inDistance="2.7572" outRotation="2.60117" outDistance="2.98545"/>
+<CubicDetachedVertex x="169.472" y="124.416" inRotation="-0.38051" inDistance="2.7572" outRotation="2.81984" outDistance="3.23817"/>
+<CubicDetachedVertex x="161.28" y="127.488" inRotation="-0.38051" inDistance="2.7572" outRotation="2.97644" outDistance="3.11437"/>
+<CubicDetachedVertex x="153.088" y="129.536" inRotation="-0.46365" inDistance="2.28973" outRotation="2.76109" outDistance="2.7572"/>
+<CubicDetachedVertex x="146.432" y="133.12" inRotation="-0.38051" inDistance="2.7572" outRotation="2.67795" outDistance="2.28973"/>
+<CubicDetachedVertex x="140.288" y="136.192" inRotation="-0.46365" inDistance="2.28973" outRotation="2.67795" outDistance="2.28973"/>
+<CubicDetachedVertex x="133.632" y="139.264" inRotation="-0.38051" inDistance="2.7572" outRotation="2.89661" outDistance="2.11103"/>
+<CubicDetachedVertex x="126.976" y="141.312" inRotation="-0.24498" inDistance="2.11103" outRotation="2.89661" outDistance="2.11103"/>
+<CubicDetachedVertex x="120.32" y="142.848" inRotation="-0.24498" inDistance="2.11103" outRotation="2.76109" outDistance="2.7572"/>
+<CubicDetachedVertex x="113.664" y="144.896" inRotation="-0.24498" inDistance="2.11103" outRotation="3.14159" outDistance="2.56"/>
+<CubicDetachedVertex x="107.008" y="145.92" inRotation="-0.24498" inDistance="2.11103" outRotation="2.9442" outDistance="2.6107"/>
+<CubicDetachedVertex x="100.352" y="146.944" inRotation="-0.24498" inDistance="2.11103" outRotation="3.14159" outDistance="2.56"/>
+<CubicDetachedVertex x="93.696" y="147.456" inRotation="0" inDistance="2.048" outRotation="2.89661" outDistance="2.11103"/>
+<CubicDetachedVertex x="87.552" y="148.48" inRotation="-0.24498" inDistance="2.11103" outRotation="3.14159" outDistance="2.048"/>
+<CubicDetachedVertex x="81.408" y="148.992" inRotation="0" inDistance="2.048" outRotation="3.14159" outDistance="2.048"/>
+<CubicDetachedVertex x="75.264" y="149.504" inRotation="-0.24498" inDistance="2.11103" outRotation="3.14159" outDistance="1.536"/>
+<CubicDetachedVertex x="69.632" y="149.504" inRotation="0" inDistance="2.048" outRotation="3.14159" outDistance="2.048"/>
+<CubicDetachedVertex x="64" y="149.504" inRotation="0" inDistance="1.536" outRotation="3.14159" outDistance="2.048"/>
+<CubicDetachedVertex x="58.368" y="149.504" inRotation="0" inDistance="1.536" outRotation="3.14159" outDistance="2.048"/>
+<CubicDetachedVertex x="52.736" y="148.992" inRotation="0.24498" inDistance="2.11103" outRotation="3.14159" outDistance="1.536"/>
+<CubicDetachedVertex x="47.616" y="148.992" inRotation="0" inDistance="1.536" outRotation="-2.89661" outDistance="2.11103"/>
+<CubicDetachedVertex x="41.984" y="148.48" inRotation="0" inDistance="2.048" outRotation="3.14159" outDistance="1.536"/>
+<CubicDetachedVertex x="37.376" y="148.992" inRotation="0" inDistance="1.536" outRotation="2.81984" outDistance="1.61909"/>
+<CubicDetachedVertex x="32.768" y="150.016" inRotation="-0.32175" inDistance="1.61909" outRotation="3.14159" outDistance="1.536"/>
+<CubicDetachedVertex x="28.16" y="150.528" inRotation="0" inDistance="1.536" outRotation="3.14159" outDistance="1.536"/>
+<CubicDetachedVertex x="23.552" y="151.04" inRotation="-0.32175" inDistance="1.61909" outRotation="3.14159" outDistance="2.048"/>
+<CubicDetachedVertex x="18.432" y="151.04" inRotation="0" inDistance="1.536" outRotation="3.14159" outDistance="1.536"/>
+<CubicDetachedVertex x="13.824" y="151.552" inRotation="-0.32175" inDistance="1.61909" outRotation="3.14159" outDistance="1.536"/>
+<CubicDetachedVertex x="9.216" y="151.552" inRotation="0" inDistance="1.536" outRotation="3.14159" outDistance="1.536"/>
+<CubicDetachedVertex x="4.608" y="151.552" inRotation="0" inDistance="1.536" outRotation="3.14159" outDistance="1.536"/>
+<CubicDetachedVertex x="0" y="151.552" inRotation="0" inDistance="1.536" outRotation="3.14159" outDistance="1.536"/>
+<CubicDetachedVertex x="-4.608" y="151.552" inRotation="0" inDistance="1.536" outRotation="3.14159" outDistance="1.536"/>
+<CubicDetachedVertex x="-9.216" y="151.552" inRotation="0" inDistance="1.536" outRotation="3.14159" outDistance="1.536"/>
+<CubicDetachedVertex x="-13.824" y="151.552" inRotation="0" inDistance="1.536" outRotation="-2.81984" outDistance="1.61909"/>
+<CubicDetachedVertex x="-18.432" y="151.04" inRotation="0" inDistance="1.536" outRotation="3.14159" outDistance="1.536"/>
+<CubicDetachedVertex x="-23.552" y="151.04" inRotation="0" inDistance="2.048" outRotation="-2.81984" outDistance="1.61909"/>
+<CubicDetachedVertex x="-28.16" y="150.528" inRotation="0" inDistance="1.536" outRotation="3.14159" outDistance="1.536"/>
+<CubicDetachedVertex x="-32.768" y="150.016" inRotation="0" inDistance="1.536" outRotation="-2.81984" outDistance="1.61909"/>
+<CubicDetachedVertex x="-37.376" y="148.992" inRotation="0.32175" inDistance="1.61909" outRotation="3.14159" outDistance="1.536"/>
+<CubicDetachedVertex x="-41.984" y="148.48" inRotation="0" inDistance="1.536" outRotation="3.14159" outDistance="2.048"/>
+<CubicDetachedVertex x="-47.616" y="148.992" inRotation="-0.24498" inDistance="2.11103" outRotation="3.14159" outDistance="1.536"/>
+<CubicDetachedVertex x="-52.736" y="148.992" inRotation="0" inDistance="1.536" outRotation="2.89661" outDistance="2.11103"/>
+<CubicDetachedVertex x="-58.368" y="149.504" inRotation="0" inDistance="2.048" outRotation="3.14159" outDistance="1.536"/>
+<CubicDetachedVertex x="-64" y="149.504" inRotation="0" inDistance="2.048" outRotation="3.14159" outDistance="1.536"/>
+<CubicDetachedVertex x="-69.632" y="149.504" inRotation="0" inDistance="2.048" outRotation="3.14159" outDistance="2.048"/>
+<CubicDetachedVertex x="-75.264" y="149.504" inRotation="0" inDistance="1.536" outRotation="-2.89661" outDistance="2.11103"/>
+<CubicDetachedVertex x="-81.408" y="148.992" inRotation="0" inDistance="2.048" outRotation="3.14159" outDistance="2.048"/>
+<CubicDetachedVertex x="-87.552" y="148.48" inRotation="0" inDistance="2.048" outRotation="-2.89661" outDistance="2.11103"/>
+<CubicDetachedVertex x="-93.696" y="147.456" inRotation="0.24498" inDistance="2.11103" outRotation="3.14159" outDistance="2.048"/>
+<CubicDetachedVertex x="-100.352" y="146.944" inRotation="0" inDistance="2.56" outRotation="-2.89661" outDistance="2.11103"/>
+<CubicDetachedVertex x="-107.008" y="145.92" inRotation="0.1974" inDistance="2.6107" outRotation="-2.89661" outDistance="2.11103"/>
+<CubicDetachedVertex x="-113.664" y="144.896" inRotation="0" inDistance="2.56" outRotation="-2.89661" outDistance="2.11103"/>
+<CubicDetachedVertex x="-120.32" y="142.848" inRotation="0.38051" inDistance="2.7572" outRotation="-2.89661" outDistance="2.11103"/>
+<CubicDetachedVertex x="-126.976" y="141.312" inRotation="0.24498" inDistance="2.11103" outRotation="-2.89661" outDistance="2.11103"/>
+<CubicDetachedVertex x="-133.632" y="139.264" inRotation="0.24498" inDistance="2.11103" outRotation="-2.76109" outDistance="2.7572"/>
+<CubicDetachedVertex x="-140.288" y="136.192" inRotation="0.46365" inDistance="2.28973" outRotation="-2.67794" outDistance="2.28973"/>
+<CubicDetachedVertex x="-146.432" y="133.12" inRotation="0.46365" inDistance="2.28973" outRotation="-2.76109" outDistance="2.7572"/>
+<CubicDetachedVertex x="-153.088" y="129.536" inRotation="0.38051" inDistance="2.7572" outRotation="-2.67794" outDistance="2.28973"/>
+<CubicDetachedVertex x="-161.28" y="127.488" inRotation="0.16515" inDistance="3.11437" outRotation="-2.76109" outDistance="2.7572"/>
+<CubicDetachedVertex x="-169.472" y="124.416" inRotation="0.32175" inDistance="3.23817" outRotation="-2.76109" outDistance="2.7572"/>
+<CubicDetachedVertex x="-177.152" y="120.832" inRotation="0.54042" inDistance="2.98545" outRotation="-2.76109" outDistance="2.7572"/>
+<CubicDetachedVertex x="-184.832" y="116.736" inRotation="0.54042" inDistance="2.98545" outRotation="-2.49809" outDistance="2.56"/>
+<CubicDetachedVertex x="-191.488" y="112.128" inRotation="0.6435" inDistance="2.56" outRotation="-2.49809" outDistance="2.56"/>
+<CubicDetachedVertex x="-198.144" y="107.008" inRotation="0.6435" inDistance="2.56" outRotation="-2.35619" outDistance="2.89631"/>
+<CubicDetachedVertex x="-203.264" y="100.864" inRotation="0.9273" inDistance="2.56" outRotation="-2.2143" outDistance="2.56"/>
+<CubicDetachedVertex x="-208.384" y="94.208" inRotation="1.03038" inDistance="2.98545" outRotation="-2.2143" outDistance="2.56"/>
+<CubicDetachedVertex x="-212.48" y="87.552" inRotation="1.19029" inDistance="2.7572" outRotation="-2.2143" outDistance="2.56"/>
+<CubicDetachedVertex x="-215.552" y="80.384" inRotation="1.3734" inDistance="2.6107" outRotation="-1.9513" outDistance="2.7572"/>
+<CubicDetachedVertex x="-218.624" y="73.216" inRotation="1.19029" inDistance="2.7572" outRotation="-1.76819" outDistance="2.6107"/>
+<CubicDetachedVertex x="-220.672" y="65.536" inRotation="1.3734" inDistance="2.6107" outRotation="-1.76819" outDistance="2.6107"/>
+<CubicDetachedVertex x="-221.696" y="57.856" inRotation="1.3734" inDistance="2.6107" outRotation="-1.5708" outDistance="2.56"/>
+<CubicDetachedVertex x="-222.208" y="49.664" inRotation="1.5708" inDistance="2.56" outRotation="-1.5708" outDistance="2.56"/>
+<CubicDetachedVertex x="-222.208" y="41.984" inRotation="1.5708" inDistance="2.56" outRotation="-1.3734" outDistance="2.6107"/>
+<CubicDetachedVertex x="-221.184" y="34.304" inRotation="1.5708" inDistance="2.56" outRotation="-1.40565" outDistance="3.11437"/>
+<CubicDetachedVertex x="-219.648" y="26.112" inRotation="1.76819" inDistance="2.6107" outRotation="-1.3734" outDistance="2.6107"/>
+<CubicDetachedVertex x="-218.112" y="18.432" inRotation="1.5708" inDistance="2.56" outRotation="-1.5708" outDistance="2.56"/>
+<CubicDetachedVertex x="-219.648" y="10.752" inRotation="1.3734" inDistance="2.6107" outRotation="-1.76819" outDistance="2.6107"/>
+<CubicDetachedVertex x="-221.184" y="3.072" inRotation="1.3734" inDistance="2.6107" outRotation="-1.5708" outDistance="2.56"/>
+<CubicDetachedVertex x="-222.208" y="-4.608" inRotation="1.3734" inDistance="2.6107" outRotation="-1.5708" outDistance="2.56"/>
+<CubicDetachedVertex x="-222.208" y="-12.8" inRotation="1.5708" inDistance="3.072" outRotation="-1.5708" outDistance="2.56"/>
+<CubicDetachedVertex x="-221.696" y="-20.48" inRotation="1.5708" inDistance="2.56" outRotation="-1.3734" outDistance="2.6107"/>
+<CubicDetachedVertex x="-220.672" y="-28.16" inRotation="1.76819" inDistance="2.6107" outRotation="-1.3734" outDistance="2.6107"/>
+<CubicDetachedVertex x="-218.624" y="-35.84" inRotation="1.76819" inDistance="2.6107" outRotation="-1.19029" outDistance="2.7572"/>
+<CubicDetachedVertex x="-215.552" y="-43.008" inRotation="2.03444" inDistance="2.28973" outRotation="-1.3734" outDistance="2.6107"/>
+<CubicDetachedVertex x="-212.48" y="-50.688" inRotation="2.11122" inDistance="2.98545" outRotation="-1.10715" outDistance="2.28973"/>
+<CubicDetachedVertex x="-208.384" y="-57.344" inRotation="2.11122" inDistance="2.98545" outRotation="-0.92729" outDistance="2.56"/>
+<CubicDetachedVertex x="-203.264" y="-63.488" inRotation="2.2143" inDistance="2.56" outRotation="-0.92729" outDistance="2.56"/>
+<CubicDetachedVertex x="-198.144" y="-69.632" inRotation="2.35619" inDistance="2.89631" outRotation="-0.6435" outDistance="2.56"/>
+<CubicDetachedVertex x="-191.488" y="-74.752" inRotation="2.49809" inDistance="2.56" outRotation="-0.6435" outDistance="2.56"/>
+<CubicDetachedVertex x="-184.832" y="-79.36" inRotation="2.49809" inDistance="2.56" outRotation="-0.54042" outDistance="2.98545"/>
+<CubicDetachedVertex x="-177.152" y="-83.968" inRotation="2.60117" inDistance="2.98545" outRotation="-0.38051" outDistance="2.7572"/>
+<CubicDetachedVertex x="-169.472" y="-87.04" inRotation="2.76109" inDistance="2.7572" outRotation="-0.32175" outDistance="3.23817"/>
+<CubicDetachedVertex x="-161.28" y="-90.112" inRotation="2.76109" inDistance="2.7572" outRotation="-0.32175" outDistance="3.23817"/>
+<CubicDetachedVertex x="-153.088" y="-92.672" inRotation="2.67795" inDistance="2.28973" outRotation="-0.38051" outDistance="2.7572"/>
+<CubicDetachedVertex x="-146.432" y="-95.744" inRotation="2.76109" inDistance="2.7572" outRotation="-0.6435" outDistance="2.56"/>
+<CubicDetachedVertex x="-140.288" y="-98.816" inRotation="2.89661" inDistance="2.11103" outRotation="-0.46365" outDistance="2.28973"/>
+<CubicDetachedVertex x="-133.632" y="-101.888" inRotation="2.76109" inDistance="2.7572" outRotation="-0.24498" outDistance="2.11103"/>
+<CubicDetachedVertex x="-126.976" y="-103.936" inRotation="2.89661" inDistance="2.11103" outRotation="-0.24498" outDistance="2.11103"/>
+<CubicDetachedVertex x="-120.32" y="-105.984" inRotation="2.89661" inDistance="2.11103" outRotation="-0.1974" outDistance="2.6107"/>
+<CubicDetachedVertex x="-113.664" y="-107.52" inRotation="2.89661" inDistance="2.11103" outRotation="-0.1974" outDistance="2.6107"/>
+<CubicDetachedVertex x="-106.496" y="-108.544" inRotation="2.9442" inDistance="2.6107" outRotation="-0.24498" outDistance="2.11103"/>
+<CubicDetachedVertex x="-99.84" y="-109.568" inRotation="2.9442" inDistance="2.6107" outRotation="0" outDistance="2.048"/>
+<CubicDetachedVertex x="-93.696" y="-110.08" inRotation="3.14159" inDistance="2.048" outRotation="-0.24498" outDistance="2.11103"/>
+<CubicDetachedVertex x="-87.04" y="-110.592" inRotation="3.14159" inDistance="2.56" outRotation="-0.24498" outDistance="2.11103"/>
+<CubicDetachedVertex x="-80.896" y="-111.104" inRotation="3.14159" inDistance="2.048" outRotation="0" outDistance="2.048"/>
+<CubicDetachedVertex x="-74.752" y="-111.104" inRotation="3.14159" inDistance="2.048" outRotation="0" outDistance="2.048"/>
+<CubicDetachedVertex x="-68.608" y="-111.104" inRotation="3.14159" inDistance="2.048" outRotation="0.32175" outDistance="1.61909"/>
+<CubicDetachedVertex x="-62.976" y="-110.08" inRotation="-2.89661" inDistance="2.11103" outRotation="0" outDistance="2.048"/>
+<CubicDetachedVertex x="-56.832" y="-109.568" inRotation="3.14159" inDistance="2.048" outRotation="0.24498" outDistance="2.11103"/>
+<CubicDetachedVertex x="-51.2" y="-108.032" inRotation="-2.89661" inDistance="2.11103" outRotation="0.24498" outDistance="2.11103"/>
+<CubicDetachedVertex x="-45.568" y="-105.984" inRotation="-2.81984" inDistance="1.61909" outRotation="0.24498" outDistance="2.11103"/>
+<CubicDetachedVertex x="-39.936" y="-103.936" inRotation="-2.81984" inDistance="1.61909" outRotation="0.24498" outDistance="2.11103"/>
+<CubicDetachedVertex x="-34.816" y="-102.912" inRotation="1.9513" inDistance="2.7572" outRotation="-1.10715" outDistance="2.28973"/>
+<CubicDetachedVertex x="-34.304" y="-118.272" inRotation="1.68145" inDistance="4.63636" outRotation="-1.46014" outDistance="4.63636"/>
+<CubicDetachedVertex x="-31.744" y="-130.048" inRotation="1.89255" inDistance="3.23817" outRotation="-1.2925" outDistance="3.72742"/>
+<CubicDetachedVertex x="-27.648" y="-137.728" inRotation="2.11122" inDistance="2.98545" outRotation="-0.92729" outDistance="2.56"/>
+<CubicDetachedVertex x="-22.528" y="-142.848" inRotation="2.49809" inDistance="2.56" outRotation="-0.7854" outDistance="2.17223"/>
+<CubicDetachedVertex x="-17.408" y="-146.944" inRotation="2.35619" inDistance="2.17223" outRotation="-0.46365" outDistance="2.28973"/>
+<CubicDetachedVertex x="-11.776" y="-149.504" inRotation="2.67795" inDistance="2.28973" outRotation="-0.24498" outDistance="2.11103"/>
+<CubicDetachedVertex x="-6.144" y="-151.04" inRotation="2.81984" inDistance="1.61909" outRotation="0" outDistance="2.048"/>
+</PointsPath>
+<Ellipse id="0:20" name="Eye hole 1" x="-81.73853" y="7.98902" width="47.76391" height="77.03856" originX="0.5" originY="0.5"/>
+<Ellipse id="0:21" name="Eye hole 2" x="81.73853" y="7.98902" width="47.76391" height="77.03856" originX="0.5" originY="0.5"/>
+<Fill fillRule="1"><SolidColor colorValue="FF2EC4B6"><DataBindContext sourcePathIds="0:10-0:14" propertyKey="37"/></SolidColor></Fill>
+</Shape>
+</Node>
+<StateMachine name="BotAvatarV1" id="0:3"><StateMachineLayer name="Activity">
+<AnyState x="0" y="-180"/>
+<ExitState x="0" y="700"/>
+<EntryState x="-220"><StateTransition stateToId="0:101"/></EntryState>
+<AnimationState id="0:100" animationId="0:200" x="0" y="0">
+<StateTransition stateToId="0:101" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="1"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:102" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="2"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:103" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="3"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:104" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="4"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:105" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="5"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:106" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="6"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:107" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="7"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:108" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="8"/></TransitionViewModelCondition></StateTransition>
+</AnimationState>
+<AnimationState id="0:101" animationId="0:201" x="240" y="0">
+<StateTransition stateToId="0:100" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="0"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:102" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="2"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:103" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="3"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:104" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="4"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:105" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="5"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:106" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="6"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:107" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="7"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:108" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="8"/></TransitionViewModelCondition></StateTransition>
+</AnimationState>
+<AnimationState id="0:102" animationId="0:202" x="480" y="0">
+<StateTransition stateToId="0:100" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="0"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:101" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="1"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:103" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="3"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:104" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="4"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:105" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="5"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:106" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="6"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:107" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="7"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:108" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="8"/></TransitionViewModelCondition></StateTransition>
+</AnimationState>
+<AnimationState id="0:103" animationId="0:203" x="0" y="180">
+<StateTransition stateToId="0:100" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="0"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:101" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="1"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:102" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="2"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:104" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="4"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:105" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="5"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:106" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="6"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:107" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="7"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:108" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="8"/></TransitionViewModelCondition></StateTransition>
+</AnimationState>
+<AnimationState id="0:104" animationId="0:204" x="240" y="180">
+<StateTransition stateToId="0:100" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="0"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:101" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="1"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:102" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="2"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:103" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="3"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:105" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="5"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:106" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="6"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:107" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="7"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:108" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="8"/></TransitionViewModelCondition></StateTransition>
+</AnimationState>
+<AnimationState id="0:105" animationId="0:205" x="480" y="180">
+<StateTransition stateToId="0:100" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="0"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:101" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="1"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:102" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="2"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:103" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="3"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:104" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="4"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:106" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="6"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:107" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="7"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:108" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="8"/></TransitionViewModelCondition></StateTransition>
+</AnimationState>
+<AnimationState id="0:106" animationId="0:206" x="0" y="360">
+<StateTransition stateToId="0:100" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="0"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:101" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="1"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:102" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="2"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:103" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="3"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:104" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="4"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:105" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="5"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:107" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="7"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:108" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="8"/></TransitionViewModelCondition></StateTransition>
+</AnimationState>
+<AnimationState id="0:107" animationId="0:207" x="240" y="360">
+<StateTransition stateToId="0:100" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="0"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:101" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="1"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:102" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="2"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:103" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="3"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:104" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="4"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:105" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="5"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:106" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="6"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:108" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="8"/></TransitionViewModelCondition></StateTransition>
+</AnimationState>
+<AnimationState id="0:108" animationId="0:208" x="480" y="360">
+<StateTransition stateToId="0:100" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="0"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:101" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="1"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:102" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="2"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:103" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="3"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:104" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="4"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:105" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="5"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:106" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="6"/></TransitionViewModelCondition></StateTransition>
+<StateTransition stateToId="0:107" duration="180" enableEarlyExit="true"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:10-0:12" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="7"/></TransitionViewModelCondition></StateTransition>
+</AnimationState>
+</StateMachineLayer></StateMachine>
+<LinearAnimation name="inactive" id="0:200" fps="60" duration="150" loopValue="loop">
+<KeyedObject objectId="0:5">
+<KeyedProperty propertyKey="14">
+<KeyFrameDouble interpolationType="linear" frame="0" value="265"/>
+<KeyFrameDouble interpolationType="linear" frame="75" value="265"/>
+<KeyFrameDouble interpolationType="linear" frame="150" value="265"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="15">
+<KeyFrameDouble interpolationType="linear" frame="0" value="0"/>
+<KeyFrameDouble interpolationType="linear" frame="75" value="0"/>
+<KeyFrameDouble interpolationType="linear" frame="150" value="0"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="16">
+<KeyFrameDouble interpolationType="linear" frame="0" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="75" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="150" value="1"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="17">
+<KeyFrameDouble interpolationType="linear" frame="0" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="75" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="150" value="1"/>
+</KeyedProperty>
+</KeyedObject>
+<KeyedObject objectId="0:20">
+<KeyedProperty propertyKey="13">
+<KeyFrameDouble interpolationType="linear" frame="0" value="-81.73853"/>
+<KeyFrameDouble interpolationType="linear" frame="75" value="-81.73853"/>
+<KeyFrameDouble interpolationType="linear" frame="150" value="-81.73853"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="14">
+<KeyFrameDouble interpolationType="linear" frame="0" value="10.98902"/>
+<KeyFrameDouble interpolationType="linear" frame="75" value="10.98902"/>
+<KeyFrameDouble interpolationType="linear" frame="150" value="10.98902"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="16">
+<KeyFrameDouble interpolationType="linear" frame="0" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="75" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="150" value="1"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="17">
+<KeyFrameDouble interpolationType="linear" frame="0" value="0.22"/>
+<KeyFrameDouble interpolationType="linear" frame="75" value="0.14"/>
+<KeyFrameDouble interpolationType="linear" frame="150" value="0.22"/>
+</KeyedProperty>
+</KeyedObject>
+<KeyedObject objectId="0:21">
+<KeyedProperty propertyKey="13">
+<KeyFrameDouble interpolationType="linear" frame="0" value="81.73853"/>
+<KeyFrameDouble interpolationType="linear" frame="75" value="81.73853"/>
+<KeyFrameDouble interpolationType="linear" frame="150" value="81.73853"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="14">
+<KeyFrameDouble interpolationType="linear" frame="0" value="10.98902"/>
+<KeyFrameDouble interpolationType="linear" frame="75" value="10.98902"/>
+<KeyFrameDouble interpolationType="linear" frame="150" value="10.98902"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="16">
+<KeyFrameDouble interpolationType="linear" frame="0" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="75" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="150" value="1"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="17">
+<KeyFrameDouble interpolationType="linear" frame="0" value="0.22"/>
+<KeyFrameDouble interpolationType="linear" frame="75" value="0.14"/>
+<KeyFrameDouble interpolationType="linear" frame="150" value="0.22"/>
+</KeyedProperty>
+</KeyedObject>
+</LinearAnimation>
+<LinearAnimation name="idle" id="0:201" fps="60" duration="180" loopValue="loop">
+<KeyedObject objectId="0:5">
+<KeyedProperty propertyKey="14">
+<KeyFrameDouble interpolationType="linear" frame="0" value="256"/>
+<KeyFrameDouble interpolationType="linear" frame="90" value="253"/>
+<KeyFrameDouble interpolationType="linear" frame="180" value="256"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="15">
+<KeyFrameDouble interpolationType="linear" frame="0" value="0"/>
+<KeyFrameDouble interpolationType="linear" frame="90" value="0.012"/>
+<KeyFrameDouble interpolationType="linear" frame="180" value="0"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="16">
+<KeyFrameDouble interpolationType="linear" frame="0" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="90" value="1.006"/>
+<KeyFrameDouble interpolationType="linear" frame="180" value="1"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="17">
+<KeyFrameDouble interpolationType="linear" frame="0" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="90" value="0.994"/>
+<KeyFrameDouble interpolationType="linear" frame="180" value="1"/>
+</KeyedProperty>
+</KeyedObject>
+<KeyedObject objectId="0:20">
+<KeyedProperty propertyKey="13">
+<KeyFrameDouble interpolationType="linear" frame="0" value="-81.73853"/>
+<KeyFrameDouble interpolationType="linear" frame="90" value="-81.73853"/>
+<KeyFrameDouble interpolationType="linear" frame="180" value="-81.73853"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="14">
+<KeyFrameDouble interpolationType="linear" frame="0" value="7.98902"/>
+<KeyFrameDouble interpolationType="linear" frame="90" value="7.98902"/>
+<KeyFrameDouble interpolationType="linear" frame="180" value="7.98902"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="16">
+<KeyFrameDouble interpolationType="linear" frame="0" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="90" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="180" value="1"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="17">
+<KeyFrameDouble interpolationType="linear" frame="0" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="128" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="135" value="0.12"/>
+<KeyFrameDouble interpolationType="linear" frame="144" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="180" value="1"/>
+</KeyedProperty>
+</KeyedObject>
+<KeyedObject objectId="0:21">
+<KeyedProperty propertyKey="13">
+<KeyFrameDouble interpolationType="linear" frame="0" value="81.73853"/>
+<KeyFrameDouble interpolationType="linear" frame="90" value="81.73853"/>
+<KeyFrameDouble interpolationType="linear" frame="180" value="81.73853"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="14">
+<KeyFrameDouble interpolationType="linear" frame="0" value="7.98902"/>
+<KeyFrameDouble interpolationType="linear" frame="90" value="7.98902"/>
+<KeyFrameDouble interpolationType="linear" frame="180" value="7.98902"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="16">
+<KeyFrameDouble interpolationType="linear" frame="0" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="90" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="180" value="1"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="17">
+<KeyFrameDouble interpolationType="linear" frame="0" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="128" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="135" value="0.12"/>
+<KeyFrameDouble interpolationType="linear" frame="144" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="180" value="1"/>
+</KeyedProperty>
+</KeyedObject>
+</LinearAnimation>
+<LinearAnimation name="listening" id="0:202" fps="60" duration="100" loopValue="loop">
+<KeyedObject objectId="0:5">
+<KeyedProperty propertyKey="14">
+<KeyFrameDouble interpolationType="linear" frame="0" value="254"/>
+<KeyFrameDouble interpolationType="linear" frame="50" value="251"/>
+<KeyFrameDouble interpolationType="linear" frame="100" value="254"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="15">
+<KeyFrameDouble interpolationType="linear" frame="0" value="0.035"/>
+<KeyFrameDouble interpolationType="linear" frame="50" value="0.047"/>
+<KeyFrameDouble interpolationType="linear" frame="100" value="0.035"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="16">
+<KeyFrameDouble interpolationType="linear" frame="0" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="50" value="1.006"/>
+<KeyFrameDouble interpolationType="linear" frame="100" value="1"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="17">
+<KeyFrameDouble interpolationType="linear" frame="0" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="50" value="0.994"/>
+<KeyFrameDouble interpolationType="linear" frame="100" value="1"/>
+</KeyedProperty>
+</KeyedObject>
+<KeyedObject objectId="0:20">
+<KeyedProperty propertyKey="13">
+<KeyFrameDouble interpolationType="linear" frame="0" value="-81.73853"/>
+<KeyFrameDouble interpolationType="linear" frame="50" value="-81.73853"/>
+<KeyFrameDouble interpolationType="linear" frame="100" value="-81.73853"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="14">
+<KeyFrameDouble interpolationType="linear" frame="0" value="5.98902"/>
+<KeyFrameDouble interpolationType="linear" frame="50" value="5.98902"/>
+<KeyFrameDouble interpolationType="linear" frame="100" value="5.98902"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="16">
+<KeyFrameDouble interpolationType="linear" frame="0" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="50" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="100" value="1"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="17">
+<KeyFrameDouble interpolationType="linear" frame="0" value="1.1"/>
+<KeyFrameDouble interpolationType="linear" frame="50" value="1.02"/>
+<KeyFrameDouble interpolationType="linear" frame="100" value="1.1"/>
+</KeyedProperty>
+</KeyedObject>
+<KeyedObject objectId="0:21">
+<KeyedProperty propertyKey="13">
+<KeyFrameDouble interpolationType="linear" frame="0" value="81.73853"/>
+<KeyFrameDouble interpolationType="linear" frame="50" value="81.73853"/>
+<KeyFrameDouble interpolationType="linear" frame="100" value="81.73853"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="14">
+<KeyFrameDouble interpolationType="linear" frame="0" value="5.98902"/>
+<KeyFrameDouble interpolationType="linear" frame="50" value="5.98902"/>
+<KeyFrameDouble interpolationType="linear" frame="100" value="5.98902"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="16">
+<KeyFrameDouble interpolationType="linear" frame="0" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="50" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="100" value="1"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="17">
+<KeyFrameDouble interpolationType="linear" frame="0" value="1.1"/>
+<KeyFrameDouble interpolationType="linear" frame="50" value="1.02"/>
+<KeyFrameDouble interpolationType="linear" frame="100" value="1.1"/>
+</KeyedProperty>
+</KeyedObject>
+</LinearAnimation>
+<LinearAnimation name="thinking" id="0:203" fps="60" duration="120" loopValue="loop">
+<KeyedObject objectId="0:5">
+<KeyedProperty propertyKey="14">
+<KeyFrameDouble interpolationType="linear" frame="0" value="252"/>
+<KeyFrameDouble interpolationType="linear" frame="60" value="248"/>
+<KeyFrameDouble interpolationType="linear" frame="120" value="252"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="15">
+<KeyFrameDouble interpolationType="linear" frame="0" value="-0.09"/>
+<KeyFrameDouble interpolationType="linear" frame="60" value="-0.074"/>
+<KeyFrameDouble interpolationType="linear" frame="120" value="-0.09"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="16">
+<KeyFrameDouble interpolationType="linear" frame="0" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="60" value="1.008"/>
+<KeyFrameDouble interpolationType="linear" frame="120" value="1"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="17">
+<KeyFrameDouble interpolationType="linear" frame="0" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="60" value="0.992"/>
+<KeyFrameDouble interpolationType="linear" frame="120" value="1"/>
+</KeyedProperty>
+</KeyedObject>
+<KeyedObject objectId="0:20">
+<KeyedProperty propertyKey="13">
+<KeyFrameDouble interpolationType="linear" frame="0" value="-74.73853"/>
+<KeyFrameDouble interpolationType="linear" frame="60" value="-74.73853"/>
+<KeyFrameDouble interpolationType="linear" frame="120" value="-74.73853"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="14">
+<KeyFrameDouble interpolationType="linear" frame="0" value="-1.01098"/>
+<KeyFrameDouble interpolationType="linear" frame="60" value="-1.01098"/>
+<KeyFrameDouble interpolationType="linear" frame="120" value="-1.01098"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="16">
+<KeyFrameDouble interpolationType="linear" frame="0" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="60" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="120" value="1"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="17">
+<KeyFrameDouble interpolationType="linear" frame="0" value="0.78"/>
+<KeyFrameDouble interpolationType="linear" frame="60" value="0.7"/>
+<KeyFrameDouble interpolationType="linear" frame="120" value="0.78"/>
+</KeyedProperty>
+</KeyedObject>
+<KeyedObject objectId="0:21">
+<KeyedProperty propertyKey="13">
+<KeyFrameDouble interpolationType="linear" frame="0" value="88.73853"/>
+<KeyFrameDouble interpolationType="linear" frame="60" value="88.73853"/>
+<KeyFrameDouble interpolationType="linear" frame="120" value="88.73853"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="14">
+<KeyFrameDouble interpolationType="linear" frame="0" value="-1.01098"/>
+<KeyFrameDouble interpolationType="linear" frame="60" value="-1.01098"/>
+<KeyFrameDouble interpolationType="linear" frame="120" value="-1.01098"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="16">
+<KeyFrameDouble interpolationType="linear" frame="0" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="60" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="120" value="1"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="17">
+<KeyFrameDouble interpolationType="linear" frame="0" value="0.78"/>
+<KeyFrameDouble interpolationType="linear" frame="60" value="0.7"/>
+<KeyFrameDouble interpolationType="linear" frame="120" value="0.78"/>
+</KeyedProperty>
+</KeyedObject>
+</LinearAnimation>
+<LinearAnimation name="working" id="0:204" fps="60" duration="65" loopValue="loop">
+<KeyedObject objectId="0:5">
+<KeyedProperty propertyKey="14">
+<KeyFrameDouble interpolationType="linear" frame="0" value="251"/>
+<KeyFrameDouble interpolationType="linear" frame="32" value="243"/>
+<KeyFrameDouble interpolationType="linear" frame="65" value="251"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="15">
+<KeyFrameDouble interpolationType="linear" frame="0" value="0.055"/>
+<KeyFrameDouble interpolationType="linear" frame="32" value="0.087"/>
+<KeyFrameDouble interpolationType="linear" frame="65" value="0.055"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="16">
+<KeyFrameDouble interpolationType="linear" frame="0" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="32" value="1.016"/>
+<KeyFrameDouble interpolationType="linear" frame="65" value="1"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="17">
+<KeyFrameDouble interpolationType="linear" frame="0" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="32" value="0.984"/>
+<KeyFrameDouble interpolationType="linear" frame="65" value="1"/>
+</KeyedProperty>
+</KeyedObject>
+<KeyedObject objectId="0:20">
+<KeyedProperty propertyKey="13">
+<KeyFrameDouble interpolationType="linear" frame="0" value="-85.73853"/>
+<KeyFrameDouble interpolationType="linear" frame="32" value="-85.73853"/>
+<KeyFrameDouble interpolationType="linear" frame="65" value="-85.73853"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="14">
+<KeyFrameDouble interpolationType="linear" frame="0" value="7.98902"/>
+<KeyFrameDouble interpolationType="linear" frame="32" value="7.98902"/>
+<KeyFrameDouble interpolationType="linear" frame="65" value="7.98902"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="16">
+<KeyFrameDouble interpolationType="linear" frame="0" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="32" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="65" value="1"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="17">
+<KeyFrameDouble interpolationType="linear" frame="0" value="0.92"/>
+<KeyFrameDouble interpolationType="linear" frame="32" value="0.84"/>
+<KeyFrameDouble interpolationType="linear" frame="65" value="0.92"/>
+</KeyedProperty>
+</KeyedObject>
+<KeyedObject objectId="0:21">
+<KeyedProperty propertyKey="13">
+<KeyFrameDouble interpolationType="linear" frame="0" value="77.73853"/>
+<KeyFrameDouble interpolationType="linear" frame="32" value="77.73853"/>
+<KeyFrameDouble interpolationType="linear" frame="65" value="77.73853"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="14">
+<KeyFrameDouble interpolationType="linear" frame="0" value="7.98902"/>
+<KeyFrameDouble interpolationType="linear" frame="32" value="7.98902"/>
+<KeyFrameDouble interpolationType="linear" frame="65" value="7.98902"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="16">
+<KeyFrameDouble interpolationType="linear" frame="0" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="32" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="65" value="1"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="17">
+<KeyFrameDouble interpolationType="linear" frame="0" value="0.92"/>
+<KeyFrameDouble interpolationType="linear" frame="32" value="0.84"/>
+<KeyFrameDouble interpolationType="linear" frame="65" value="0.92"/>
+</KeyedProperty>
+</KeyedObject>
+</LinearAnimation>
+<LinearAnimation name="awaitingApproval" id="0:205" fps="60" duration="95" loopValue="loop">
+<KeyedObject objectId="0:5">
+<KeyedProperty propertyKey="14">
+<KeyFrameDouble interpolationType="linear" frame="0" value="253"/>
+<KeyFrameDouble interpolationType="linear" frame="47" value="247"/>
+<KeyFrameDouble interpolationType="linear" frame="95" value="253"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="15">
+<KeyFrameDouble interpolationType="linear" frame="0" value="-0.065"/>
+<KeyFrameDouble interpolationType="linear" frame="47" value="-0.041"/>
+<KeyFrameDouble interpolationType="linear" frame="95" value="-0.065"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="16">
+<KeyFrameDouble interpolationType="linear" frame="0" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="47" value="1.012"/>
+<KeyFrameDouble interpolationType="linear" frame="95" value="1"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="17">
+<KeyFrameDouble interpolationType="linear" frame="0" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="47" value="0.988"/>
+<KeyFrameDouble interpolationType="linear" frame="95" value="1"/>
+</KeyedProperty>
+</KeyedObject>
+<KeyedObject objectId="0:20">
+<KeyedProperty propertyKey="13">
+<KeyFrameDouble interpolationType="linear" frame="0" value="-81.73853"/>
+<KeyFrameDouble interpolationType="linear" frame="47" value="-81.73853"/>
+<KeyFrameDouble interpolationType="linear" frame="95" value="-81.73853"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="14">
+<KeyFrameDouble interpolationType="linear" frame="0" value="4.98902"/>
+<KeyFrameDouble interpolationType="linear" frame="47" value="4.98902"/>
+<KeyFrameDouble interpolationType="linear" frame="95" value="4.98902"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="16">
+<KeyFrameDouble interpolationType="linear" frame="0" value="1.12"/>
+<KeyFrameDouble interpolationType="linear" frame="47" value="1.12"/>
+<KeyFrameDouble interpolationType="linear" frame="95" value="1.12"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="17">
+<KeyFrameDouble interpolationType="linear" frame="0" value="1.22"/>
+<KeyFrameDouble interpolationType="linear" frame="47" value="1.14"/>
+<KeyFrameDouble interpolationType="linear" frame="95" value="1.22"/>
+</KeyedProperty>
+</KeyedObject>
+<KeyedObject objectId="0:21">
+<KeyedProperty propertyKey="13">
+<KeyFrameDouble interpolationType="linear" frame="0" value="81.73853"/>
+<KeyFrameDouble interpolationType="linear" frame="47" value="81.73853"/>
+<KeyFrameDouble interpolationType="linear" frame="95" value="81.73853"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="14">
+<KeyFrameDouble interpolationType="linear" frame="0" value="4.98902"/>
+<KeyFrameDouble interpolationType="linear" frame="47" value="4.98902"/>
+<KeyFrameDouble interpolationType="linear" frame="95" value="4.98902"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="16">
+<KeyFrameDouble interpolationType="linear" frame="0" value="1.12"/>
+<KeyFrameDouble interpolationType="linear" frame="47" value="1.12"/>
+<KeyFrameDouble interpolationType="linear" frame="95" value="1.12"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="17">
+<KeyFrameDouble interpolationType="linear" frame="0" value="1.22"/>
+<KeyFrameDouble interpolationType="linear" frame="47" value="1.14"/>
+<KeyFrameDouble interpolationType="linear" frame="95" value="1.22"/>
+</KeyedProperty>
+</KeyedObject>
+</LinearAnimation>
+<LinearAnimation name="responding" id="0:206" fps="60" duration="55" loopValue="loop">
+<KeyedObject objectId="0:5">
+<KeyedProperty propertyKey="14">
+<KeyFrameDouble interpolationType="linear" frame="0" value="252"/>
+<KeyFrameDouble interpolationType="linear" frame="27" value="246"/>
+<KeyFrameDouble interpolationType="linear" frame="55" value="252"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="15">
+<KeyFrameDouble interpolationType="linear" frame="0" value="0"/>
+<KeyFrameDouble interpolationType="linear" frame="27" value="0.024"/>
+<KeyFrameDouble interpolationType="linear" frame="55" value="0"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="16">
+<KeyFrameDouble interpolationType="linear" frame="0" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="27" value="1.012"/>
+<KeyFrameDouble interpolationType="linear" frame="55" value="1"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="17">
+<KeyFrameDouble interpolationType="linear" frame="0" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="27" value="0.988"/>
+<KeyFrameDouble interpolationType="linear" frame="55" value="1"/>
+</KeyedProperty>
+</KeyedObject>
+<KeyedObject objectId="0:20">
+<KeyedProperty propertyKey="13">
+<KeyFrameDouble interpolationType="linear" frame="0" value="-81.73853"/>
+<KeyFrameDouble interpolationType="linear" frame="27" value="-81.73853"/>
+<KeyFrameDouble interpolationType="linear" frame="55" value="-81.73853"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="14">
+<KeyFrameDouble interpolationType="linear" frame="0" value="6.98902"/>
+<KeyFrameDouble interpolationType="linear" frame="27" value="6.98902"/>
+<KeyFrameDouble interpolationType="linear" frame="55" value="6.98902"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="16">
+<KeyFrameDouble interpolationType="linear" frame="0" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="27" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="55" value="1"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="17">
+<KeyFrameDouble interpolationType="linear" frame="0" value="0.94"/>
+<KeyFrameDouble interpolationType="linear" frame="27" value="0.86"/>
+<KeyFrameDouble interpolationType="linear" frame="55" value="0.94"/>
+</KeyedProperty>
+</KeyedObject>
+<KeyedObject objectId="0:21">
+<KeyedProperty propertyKey="13">
+<KeyFrameDouble interpolationType="linear" frame="0" value="81.73853"/>
+<KeyFrameDouble interpolationType="linear" frame="27" value="81.73853"/>
+<KeyFrameDouble interpolationType="linear" frame="55" value="81.73853"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="14">
+<KeyFrameDouble interpolationType="linear" frame="0" value="6.98902"/>
+<KeyFrameDouble interpolationType="linear" frame="27" value="6.98902"/>
+<KeyFrameDouble interpolationType="linear" frame="55" value="6.98902"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="16">
+<KeyFrameDouble interpolationType="linear" frame="0" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="27" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="55" value="1"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="17">
+<KeyFrameDouble interpolationType="linear" frame="0" value="0.94"/>
+<KeyFrameDouble interpolationType="linear" frame="27" value="0.86"/>
+<KeyFrameDouble interpolationType="linear" frame="55" value="0.94"/>
+</KeyedProperty>
+</KeyedObject>
+</LinearAnimation>
+<LinearAnimation name="success" id="0:207" fps="60" duration="70" loopValue="loop">
+<KeyedObject objectId="0:5">
+<KeyedProperty propertyKey="14">
+<KeyFrameDouble interpolationType="linear" frame="0" value="244"/>
+<KeyFrameDouble interpolationType="linear" frame="35" value="236"/>
+<KeyFrameDouble interpolationType="linear" frame="70" value="244"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="15">
+<KeyFrameDouble interpolationType="linear" frame="0" value="0.08"/>
+<KeyFrameDouble interpolationType="linear" frame="35" value="0.112"/>
+<KeyFrameDouble interpolationType="linear" frame="70" value="0.08"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="16">
+<KeyFrameDouble interpolationType="linear" frame="0" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="35" value="1.016"/>
+<KeyFrameDouble interpolationType="linear" frame="70" value="1"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="17">
+<KeyFrameDouble interpolationType="linear" frame="0" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="35" value="0.984"/>
+<KeyFrameDouble interpolationType="linear" frame="70" value="1"/>
+</KeyedProperty>
+</KeyedObject>
+<KeyedObject objectId="0:20">
+<KeyedProperty propertyKey="13">
+<KeyFrameDouble interpolationType="linear" frame="0" value="-81.73853"/>
+<KeyFrameDouble interpolationType="linear" frame="35" value="-81.73853"/>
+<KeyFrameDouble interpolationType="linear" frame="70" value="-81.73853"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="14">
+<KeyFrameDouble interpolationType="linear" frame="0" value="5.98902"/>
+<KeyFrameDouble interpolationType="linear" frame="35" value="5.98902"/>
+<KeyFrameDouble interpolationType="linear" frame="70" value="5.98902"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="16">
+<KeyFrameDouble interpolationType="linear" frame="0" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="35" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="70" value="1"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="17">
+<KeyFrameDouble interpolationType="linear" frame="0" value="0.7"/>
+<KeyFrameDouble interpolationType="linear" frame="35" value="0.62"/>
+<KeyFrameDouble interpolationType="linear" frame="70" value="0.7"/>
+</KeyedProperty>
+</KeyedObject>
+<KeyedObject objectId="0:21">
+<KeyedProperty propertyKey="13">
+<KeyFrameDouble interpolationType="linear" frame="0" value="81.73853"/>
+<KeyFrameDouble interpolationType="linear" frame="35" value="81.73853"/>
+<KeyFrameDouble interpolationType="linear" frame="70" value="81.73853"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="14">
+<KeyFrameDouble interpolationType="linear" frame="0" value="5.98902"/>
+<KeyFrameDouble interpolationType="linear" frame="35" value="5.98902"/>
+<KeyFrameDouble interpolationType="linear" frame="70" value="5.98902"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="16">
+<KeyFrameDouble interpolationType="linear" frame="0" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="35" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="70" value="1"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="17">
+<KeyFrameDouble interpolationType="linear" frame="0" value="0.7"/>
+<KeyFrameDouble interpolationType="linear" frame="35" value="0.62"/>
+<KeyFrameDouble interpolationType="linear" frame="70" value="0.7"/>
+</KeyedProperty>
+</KeyedObject>
+</LinearAnimation>
+<LinearAnimation name="error" id="0:208" fps="60" duration="100" loopValue="loop">
+<KeyedObject objectId="0:5">
+<KeyedProperty propertyKey="14">
+<KeyFrameDouble interpolationType="linear" frame="0" value="263"/>
+<KeyFrameDouble interpolationType="linear" frame="50" value="261"/>
+<KeyFrameDouble interpolationType="linear" frame="100" value="263"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="15">
+<KeyFrameDouble interpolationType="linear" frame="0" value="-0.075"/>
+<KeyFrameDouble interpolationType="linear" frame="50" value="-0.067"/>
+<KeyFrameDouble interpolationType="linear" frame="100" value="-0.075"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="16">
+<KeyFrameDouble interpolationType="linear" frame="0" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="50" value="1.004"/>
+<KeyFrameDouble interpolationType="linear" frame="100" value="1"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="17">
+<KeyFrameDouble interpolationType="linear" frame="0" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="50" value="0.996"/>
+<KeyFrameDouble interpolationType="linear" frame="100" value="1"/>
+</KeyedProperty>
+</KeyedObject>
+<KeyedObject objectId="0:20">
+<KeyedProperty propertyKey="13">
+<KeyFrameDouble interpolationType="linear" frame="0" value="-81.73853"/>
+<KeyFrameDouble interpolationType="linear" frame="50" value="-81.73853"/>
+<KeyFrameDouble interpolationType="linear" frame="100" value="-81.73853"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="14">
+<KeyFrameDouble interpolationType="linear" frame="0" value="12.98902"/>
+<KeyFrameDouble interpolationType="linear" frame="50" value="12.98902"/>
+<KeyFrameDouble interpolationType="linear" frame="100" value="12.98902"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="16">
+<KeyFrameDouble interpolationType="linear" frame="0" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="50" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="100" value="1"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="17">
+<KeyFrameDouble interpolationType="linear" frame="0" value="0.56"/>
+<KeyFrameDouble interpolationType="linear" frame="50" value="0.48"/>
+<KeyFrameDouble interpolationType="linear" frame="100" value="0.56"/>
+</KeyedProperty>
+</KeyedObject>
+<KeyedObject objectId="0:21">
+<KeyedProperty propertyKey="13">
+<KeyFrameDouble interpolationType="linear" frame="0" value="81.73853"/>
+<KeyFrameDouble interpolationType="linear" frame="50" value="81.73853"/>
+<KeyFrameDouble interpolationType="linear" frame="100" value="81.73853"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="14">
+<KeyFrameDouble interpolationType="linear" frame="0" value="12.98902"/>
+<KeyFrameDouble interpolationType="linear" frame="50" value="12.98902"/>
+<KeyFrameDouble interpolationType="linear" frame="100" value="12.98902"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="16">
+<KeyFrameDouble interpolationType="linear" frame="0" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="50" value="1"/>
+<KeyFrameDouble interpolationType="linear" frame="100" value="1"/>
+</KeyedProperty>
+<KeyedProperty propertyKey="17">
+<KeyFrameDouble interpolationType="linear" frame="0" value="0.56"/>
+<KeyFrameDouble interpolationType="linear" frame="50" value="0.48"/>
+<KeyFrameDouble interpolationType="linear" frame="100" value="0.56"/>
+</KeyedProperty>
+</KeyedObject>
+</LinearAnimation>
+</Artboard>
+<DataEnumCustom name="Activity" id="0:13">
+<DataEnumValue key="inactive" value="inactive"/>
+<DataEnumValue key="idle" value="idle"/>
+<DataEnumValue key="listening" value="listening"/>
+<DataEnumValue key="thinking" value="thinking"/>
+<DataEnumValue key="working" value="working"/>
+<DataEnumValue key="awaitingApproval" value="awaitingApproval"/>
+<DataEnumValue key="responding" value="responding"/>
+<DataEnumValue key="success" value="success"/>
+<DataEnumValue key="error" value="error"/>
+</DataEnumCustom>
+<ViewModel name="BotAvatarV1" id="0:10"><ViewModelPropertyEnumCustom name="activity" id="0:12" enumId="0:13"/><ViewModelPropertyColor name="accent" id="0:14"/><ViewModelInstance name="Default" id="0:11"><ViewModelInstanceEnum propertyValue="1" viewModelPropertyId="0:12"/><ViewModelInstanceColor propertyValue="FF2EC4B6" viewModelPropertyId="0:14"/></ViewModelInstance></ViewModel>
+</Rive>

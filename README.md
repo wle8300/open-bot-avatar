@@ -2,11 +2,13 @@
 
 An open, MIT-licensed contract for animated AI assistant avatars. Author a character once in Rive, export a compliant `.riv` file, and an implementing app can automatically tell the character what its bot is doing.
 
-**Status: v0.1 draft.** The browser playground and original reference are working. Native and independently authored avatar conformance are not yet certified.
+**Status: v0.1 draft.** The browser playground, original reference and independently OpenRive-authored candidate avatars are working. Native conformance is not yet certified.
 
 - [Specification](docs/spec.md)
 - [Reference Rive source](reference/scene.rml)
 - [Download reference avatar](public/gourd-reference-avatar.riv) (free-plan Rive splash screen retained)
+- [OpenRive authoring workflow and 33 Gourd candidates](reference/openrive/README.md)
+- [Download the independently authored robot](public/openrive-robot.riv)
 
 ## Try the playground
 
@@ -17,11 +19,11 @@ pnpm install
 pnpm dev
 ```
 
-Open http://127.0.0.1:4176. Select **Try reference avatar** or choose your own .riv file. Switch all nine activity states, including rapid interruptions with the adjustable stress test. Files are read locally in the browser, not uploaded to a server. No account or Gourd dependency is required.
+Open http://127.0.0.1:4176. Select **Try reference avatar**, choose one of the 33 Gourd characters or the OpenRive robot from the character gallery, or choose your own .riv file. Switch all nine activity states, including rapid interruptions with the adjustable stress test. Files are read locally in the browser, not uploaded to a server. No account or Gourd dependency is required.
 
 ## Create an avatar
 
-Use the Rive editor or CLI to author the artboard, activity state machine and named enum described in the specification. The reference source has nine poses on a shared rig, with early-exit transitions. Rive's free plan permits export with a splash screen; the official runtimes are MIT-licensed. The project does not remove the splash.
+Use the open-source [OpenRive workflow](reference/openrive/README.md), or the official Rive editor or CLI, to author the artboard, activity state machine and named enum described in the specification. The reference source has nine poses on a shared rig, with early-exit transitions. Rive's free plan permits export with a splash screen; the official runtimes are MIT-licensed. The project does not remove the splash.
 
 To reproduce the reference using Rive CLI 1.14.1:
 
