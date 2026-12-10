@@ -2,11 +2,11 @@
 // horizontal cross-sections; the depth of the body and stem is inferred.
 type P={x:number;y:number};
 type V=P&{z:number};
-type Geometry={body:{verts:P[]}[];eyes:{x:number;y:number;w:number;h:number}[]};
+type Geometry={id?:string;body:{verts:P[]}[];eyes:{x:number;y:number;w:number;h:number}[]};
 const TAU=Math.PI*2;
 export const SOLID_VERTICES=64;
 export function makeSolidRig(g:Geometry){
-  const cy=45,outline=g.body[0]!.verts;
+  const original=g.id==='gourd-bot',cy=original?45:0,outline=g.body[0]!.verts;
   function bounds(y:number){
     const xs:number[]=[];
     for(let i=0;i<outline.length;i++){
@@ -15,23 +15,35 @@ export function makeSolidRig(g:Geometry){
     }
     return xs.length?[Math.min(...xs),Math.max(...xs)] as const:[0,0] as const;
   }
-  const body:V[]=[],stem:V[]=[];
-  const top=-88,bottom=180;
-  const radius=(y:number)=>{
+  const body:V[]=[],stem:V[]=[],groups:V[][]=[];
+  const top=original?-88:Math.min(...outline.map(p=>p.y)),bottom=original?180:Math.max(...outline.map(p=>p.y));
+  const section=(y:number)=>{
     const [a,b]=bounds(Math.max(top+.1,Math.min(bottom-.1,y)));
-    return Math.max(0,Math.min(-a,b));
+    return original?{cx:0,r:Math.max(0,Math.min(-a,b))}:{cx:(a+b)/2,r:Math.max(0,(b-a)/2)};
   };
   const ring=(target:V[],y:number,cx:number,rx:number,rz:number)=>{
-    for(let i=0;i<40;i++){const a=i*TAU/40;target.push({x:cx+rx*Math.sin(a),y,z:rz*Math.cos(a)});}
+    const N=original?40:24;
+    for(let i=0;i<N;i++){const a=i*TAU/N;target.push({x:cx+rx*Math.sin(a),y,z:rz*Math.cos(a)});}
   };
-  for(let y=top;y<=bottom;y+=4){const r=radius(y);ring(body,y,0,r,r*.72);}
-  // The front contour contains the asymmetric stem, whose depth is much
-  // shallower than the pumpkin. Extend its base into the body.
-  for(let y=-180;y<=-88;y+=3){
-    const [a,b]=bounds(y+.1);const r=(b-a)/2;
-    ring(stem,y,(a+b)/2,r,r*.72);
+  if(original){
+    // Preserve the accepted prototype exactly.
+    for(let y=top;y<=bottom;y+=4){const {r}=section(y);ring(body,y,0,r,r*.72);}
+    for(let y=-180;y<=-88;y+=3){
+      const [a,b]=bounds(y+.1),r=(b-a)/2;
+      ring(stem,y,(a+b)/2,r,r*.72);
+    }
+    const [a,b]=bounds(-90);ring(stem,-75,(a+b)/2,(b-a)/2,(b-a)*.36);
+    groups.push(body,stem);
+  }else{
+    // Short overlapping bands preserve necks, stems and concave shoulder
+    // transitions instead of convex-hulling an entire species.
+    const rows=Math.ceil((bottom-top)/4),rings:V[][]=[];
+    for(let i=0;i<=rows;i++){
+      const y=top+(bottom-top)*i/rows,{cx,r}=section(y),row:V[]=[];
+      ring(row,y,cx,r,r*.72);rings.push(row);
+    }
+    for(let i=0;i<rows;i+=4)groups.push(rings.slice(i,Math.min(i+5,rings.length)).flat());
   }
-  const [a,b]=bounds(-90);ring(stem,-75,(a+b)/2,(b-a)/2,(b-a)*.36);
   function rotate(v:V,yaw:number,pitch:number):V{
     const c=Math.cos(yaw),s=Math.sin(yaw),p=Math.cos(pitch),q=Math.sin(pitch);
     const x=v.x*c+v.z*s,z=v.z*c-v.x*s,dy=v.y-cy;
@@ -56,7 +68,7 @@ export function makeSolidRig(g:Geometry){
   const cache=new Map<string,P[]>();
   function silhouette(yaw:number,pitch:number){
     const key=yaw.toFixed(6)+','+pitch.toFixed(6),old=cache.get(key);if(old)return old;
-    const polys=[body,stem].map(mesh=>hull(mesh.map(v=>rotate(v,yaw,pitch))));
+    const polys=groups.map(mesh=>hull(mesh.map(v=>rotate(v,yaw,pitch))));
     const pts=Array.from({length:SOLID_VERTICES},(_,i)=>{
       const angle=i*TAU/SOLID_VERTICES,ux=Math.sin(angle),uy=-Math.cos(angle);
       const r=Math.max(...polys.map(poly=>ray(poly,ux,uy)));
@@ -65,7 +77,7 @@ export function makeSolidRig(g:Geometry){
   }
   function eye(e:Geometry['eyes'][number],yaw:number,pitch:number){
     const at=(x:number,y:number):V=>{
-      const r=radius(y),u=Math.min(.999,Math.max(-.999,x/Math.max(.01,r)));
+      const {cx,r}=section(y),u=Math.min(.999,Math.max(-.999,(x-cx)/Math.max(.01,r)));
       return rotate({x,y,z:.72*r*Math.sqrt(1-u*u)},yaw,pitch);
     };
     const p=at(e.x,e.y),left=at(e.x-1,e.y),right=at(e.x+1,e.y),top=at(e.x,e.y-1),bottom=at(e.x,e.y+1);

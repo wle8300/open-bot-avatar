@@ -26,7 +26,7 @@ function projectEye(g:Gourd,e:Gourd['eyes'][number],yaw:number,pitch:number,surf
   let x=170*Math.sin(a),y=e.y-105*Math.sin(pitch)*z;
   let roll=-.32*Math.sin(yaw)*Math.cos(pitch);
   let sx=Math.max(.03,z)*visible/Math.cos(theta),sy=visible*Math.max(.03,Math.cos(pitch));
-  if(surface){
+  if(surface && !solid){
     const fitted=surfaceEye(g,e,yaw,pitch);
     ({x,y,roll,sx,sy}=fitted);
   }
@@ -107,7 +107,24 @@ function surfaceEye(g:Gourd,e:Gourd['eyes'][number],yaw:number,pitch:number){
   const roll=Math.max(-Math.PI/2,Math.min(Math.PI/2,Math.atan2(-t.vx,t.vy)))*facing;
   return {x:p.x,y:p.y,roll,sx,sy};
 }
-function author(g:Gourd, motionPrototype=false, surface=false, solidVolume=false):string {
+// Keep only the keys needed to match the original sampled trajectory to
+// subpixel precision. The runtime and inspector share exactly these tracks.
+function simplifyTrack(frames:[number,number][],tolerance:number):[number,number][]{
+  if(frames.length<3)return frames;
+  const keep=new Set([0,frames.length-1]);
+  const stack:[[number,number]]=[[0,frames.length-1]];
+  while(stack.length){
+    const [a,b]=stack.pop()!,[f0,v0]=frames[a]!,[f1,v1]=frames[b]!;
+    let worst=tolerance,index=-1;
+    for(let i=a+1;i<b;i++){
+      const [f,v]=frames[i]!,err=Math.abs(v-(v0+(v1-v0)*(f-f0)/(f1-f0)));
+      if(err>worst){worst=err;index=i;}
+    }
+    if(index>=0){keep.add(index);stack.push([a,index],[index,b]);}
+  }
+  return frames.filter((_,i)=>keep.has(i));
+}
+function author(g:Gourd, motionPrototype=false, surface=false, solidVolume=false, compactInspector=false, leanTracks=false):string {
   const solid=solidVolume?makeSolidRig(g):undefined;
   const color='FF'+g.color.slice(1).toUpperCase();
   const lines=['<Rive version="1" kind="fragment">','<Artboard name="BotAvatar" id="0:2" width="512" height="512" defaultStateMachineId="0:3" viewModelId="0:10">','<Node name="Character rig" id="0:5" x="256" y="256">','<Shape name="Original Gourd silhouette" id="0:6">'];
@@ -144,7 +161,8 @@ function author(g:Gourd, motionPrototype=false, surface=false, solidVolume=false
       lines.push('<KeyedObject objectId="0:'+target+'">');
       for(const [key,frames] of props){
         lines.push('<KeyedProperty propertyKey="'+key+'">');
-        for(const [frame,value] of frames)lines.push('<KeyFrameDouble interpolationType="linear" frame="'+frame+'" value="'+n(value)+'"/>');
+        const keys=leanTracks?simplifyTrack(frames,key===15||key===16||key===17?.002:.22):frames;
+        for(const [frame,value] of keys)lines.push('<KeyFrameDouble interpolationType="linear" frame="'+frame+'" value="'+n(value)+'"/>');
         lines.push('</KeyedProperty>');
       }
       lines.push('</KeyedObject>');
@@ -196,9 +214,9 @@ function author(g:Gourd, motionPrototype=false, surface=false, solidVolume=false
   if(motionPrototype){
     // Optional inspector timeline only. A grid of actual rig poses authored
     // in the same file permits interactive yaw and pitch without scripts.
-    const fps=60, yawSteps=72, pitchSteps=30, duration=(yawSteps+1)*(pitchSteps+1)-1;
-    lines.push('<LinearAnimation name="InspectOrbit" id="0:220" fps="'+fps+'" duration="'+duration+'">');
-    const frames=Array.from({length:duration+1},(_,f)=>({f,yaw:(f%(yawSteps+1)*5-180)*Math.PI/180,pitch:(Math.floor(f/(yawSteps+1))*5-75)*Math.PI/180}));
+    const fps=60, yawIncrement=compactInspector?10:5, yawSteps=360/yawIncrement, pitchSteps=30, duration=(yawSteps+1)*(pitchSteps+1)-1;
+    lines.push('<LinearAnimation name="'+(compactInspector?'InspectOrbitCompact':'InspectOrbit')+'" id="0:220" fps="'+fps+'" duration="'+duration+'">');
+    const frames=Array.from({length:duration+1},(_,f)=>({f,yaw:(f%(yawSteps+1)*yawIncrement-180)*Math.PI/180,pitch:(Math.floor(f/(yawSteps+1))*5-75)*Math.PI/180}));
     const keyed=(target:number,values:[number,(yaw:number,pitch:number)=>number][])=>{
       lines.push('<KeyedObject objectId="0:'+target+'">');
       for(const [key,fn] of values){
@@ -243,6 +261,25 @@ function compile(source:string) {
   for(const ab of doc.artboards)for(const sm of ab.stateMachines)walk(sm);
   if(count!==8)throw Error('Expected eight explicit first-enum transitions, found '+count);
   return exportRiv(doc);
+}
+if(process.argv.includes('--solid-gallery')){
+  mkdirSync('public/solid/runtime',{recursive:true});mkdirSync('public/solid/inspect',{recursive:true});
+  const selected=process.argv[process.argv.indexOf('--solid-gallery')+1];
+  const entries=[];
+  for(const g of gourds){
+    if(selected&&selected!==g.id)continue;
+    const full=author(g,true,true,true,g.id!=='gourd-bot',true);
+    const runtime=full.replace(/<LinearAnimation name="InspectOrbit(?:Compact)?"[^>]*>[\s\S]*?<\/LinearAnimation>\n/,'');
+    if(runtime===full)throw Error('Inspector timeline was not removed');
+    const bytes=compile(runtime),inspection=compile(full);
+    if(inspection.length>5*1024*1024)throw Error(g.id+' inspector too large');
+    writeFileSync('public/solid/runtime/'+g.id+'.riv',bytes);
+    writeFileSync('public/solid/inspect/'+g.id+'.riv',inspection);
+    const entry={id:g.id,name:g.name,color:g.color,runtime:'solid/runtime/'+g.id+'.riv',inspect:'solid/inspect/'+g.id+'.riv',runtimeBytes:bytes.length,inspectBytes:inspection.length};
+    entries.push(entry);console.log(JSON.stringify(entry));
+  }
+  if(!selected)writeFileSync('public/solid/index.json',JSON.stringify(entries,null,2)+'\n');
+  process.exit(0);
 }
 if(process.argv.includes('--solid-prototype')){
   const source=author(gourds[0]!,true,true,true);

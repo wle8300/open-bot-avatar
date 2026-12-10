@@ -80,3 +80,47 @@ The inspector grid is 5° and the activity contour tracks are sampled at
 The large generated RML is reproducible rather than checked in:
 `bun tools/author-openrive.ts /path/to/OpenRive --solid-prototype`.
 Other gallery avatars are unchanged.
+
+### Whole-body character collection
+
+The **Whole-body gourds** gallery group includes each of the 33 original
+characters. Select one to load an inspection file, or click **Load lean
+runtime** to exercise the same activity tracks without the optional
+inspection grid. Both can be downloaded separately. Existing first-pass
+OpenRive characters and the accepted full-resolution prototype remain in
+the gallery; production SVG avatars are not changed.
+
+The main Gourd keeps its previously approved body/stem geometry. Other
+species use short overlapping convex bands of the original contour’s
+horizontal cross-sections, preserving concave shoulders and long necks;
+unknown depth is estimated rather than claimed as a true recovered model.
+The inspection grid for these characters samples yaw at 10° and pitch
+at 5°, interpolating yaw between authored poses. Each runtime export
+omits only the optional inspection timeline and simplifies linear
+activity tracks to a subpixel error tolerance (0.22 artboard units for
+position and 0.002 for animated transforms). The same simplified tracks
+are included in the inspection export.
+
+Reproduce the collection sequentially, using the same pinned OpenRive core:
+
+```sh
+bun tools/author-openrive.ts /path/to/OpenRive --solid-gallery
+```
+
+The manifest `public/solid/index.json` records the two paths and byte sizes
+for each character. Generation creates only new assets; it does not
+overwrite existing .riv candidates or the original SVG artwork. These
+browser prototypes are not a native migration approval.
+
+Browser verification: all 33 inspection files passed 25 sampled orbit
+poses each (825 poses total), with no detached opaque pixels or canvas-edge
+clipping. Front silhouette overlap with the original SVG-derived geometry
+was at least 96.63%, excluding the deliberate eye-shape redesign. All 33
+lean files survived every ordered distinct activity pair at ~30 ms
+intervals (2,376 ordered pairs); the largest sampled adjacent-frame
+opaque centroid displacement at 192 px was 0.40 px. These are sampled
+browser measurements, not a certificate of native performance.
+
+The lean collection totals 5,316,135 bytes (156,360–173,442 bytes each);
+the inspection collection totals 69,934,957 bytes. Native playback,
+device performance and intentional application migration remain separate.

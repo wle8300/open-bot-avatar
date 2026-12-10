@@ -28,6 +28,7 @@ const yawInput = get<HTMLInputElement>('yaw'), pitchInput = get<HTMLInputElement
 const resumeButton = get<HTMLButtonElement>('resume-animation');
 const wrap = document.querySelector<HTMLElement>('.canvas-wrap')!;
 let canOrbit = false, manual = false, yaw = 0, pitch = 0, zoom = 100;
+let orbitAnimation='InspectOrbit', orbitYawStep=5;
 let drag: {id:number;x:number;y:number;yaw:number;pitch:number} | undefined;
 function setZoom(value:number) {
   zoom = Math.min(250, Math.max(50, Math.round(value/5)*5));
@@ -40,7 +41,7 @@ function setOrbit(y:number,p:number) {
   if(!manual){
     stopStress();
     player.stop('BotAvatarV1');
-    player.pause('InspectOrbit');
+    player.pause(orbitAnimation);
     manual = true;
     resumeButton.hidden = false;
   }
@@ -51,12 +52,12 @@ function setOrbit(y:number,p:number) {
   get('yaw-value').textContent=yawInput.value+'°';get('pitch-value').textContent=pitchInput.value+'°';
   // InspectOrbit is a separately authored pose grid. The normal activity
   // machine is stopped during inspection. Only the named timeline is scrubbed.
-  player.scrub('InspectOrbit',((pStep+15)*73+yStep+36)/60);
+  player.scrub(orbitAnimation,((pStep+15)*(360/orbitYawStep+1)+(yStep*5+180)/orbitYawStep)/60);
 }
 function resumeAnimation(){
   if(!manual) return;
   manual=false; resumeButton.hidden=true;
-  player?.stop('InspectOrbit');
+  player?.stop(orbitAnimation);
   if(player){
     const vm=player.viewModelInstance;
     player.play('BotAvatarV1');
@@ -186,7 +187,9 @@ async function loadAvatar(selected: File) {
           current.bindViewModelInstance(vm);
           current.volume = 0;
           binding = prop;
-          canOrbit=artboard.animations.includes('InspectOrbit');
+          orbitAnimation=artboard.animations.includes('InspectOrbitCompact')?'InspectOrbitCompact':'InspectOrbit';
+          orbitYawStep=orbitAnimation==='InspectOrbitCompact'?10:5;
+          canOrbit=artboard.animations.includes(orbitAnimation);
           inspector.hidden=false;orbitControls.hidden=!canOrbit;
           wrap.classList.toggle('orbitable',canOrbit);
           get('orbit-help').textContent=canOrbit?'Drag to orbit. Scroll to zoom. Use sliders for precise adjustments.':'Scroll to zoom, or use the slider. Orbit requires an InspectOrbit timeline.';
@@ -222,20 +225,43 @@ const gallery = get<HTMLSelectElement>('gallery');
 const galleryLoad = get<HTMLButtonElement>('gallery-load');
 const galleryDownload = get<HTMLAnchorElement>('gallery-download');
 const galleryFiles = new Set(['openrive-robot.riv','gourd-motion-prototype.riv','gourd-surface-prototype.riv','gourd-solid-prototype.riv']);
-void fetch(new URL('./gourds/index.json',document.baseURI)).then(r => r.json()).then((items: {file:string;name:string}[]) => {
-  for(const item of items){
-    if(!/^gourds\/[a-z-]+\.riv$/.test(item.file)) continue;
-    galleryFiles.add(item.file);
-    const opt = document.createElement('option'); opt.value = item.file; opt.textContent = item.name; gallery.append(opt);
-  }
-}).catch(()=>{}).finally(()=>{gallery.disabled = false;});
+const solidRuntime = new Map<string,string>();
+async function populateGallery(){
+  const load=async(path:string)=>{const r=await fetch(new URL(path,document.baseURI));return r.ok?await r.json():[];};
+  try{
+    const items: {name:string;inspect:string;runtime:string}[]=await load('./solid/index.json');
+    const group=document.createElement('optgroup');group.label='Whole-body gourds';
+    for(const item of items){
+      if(!/^solid\/inspect\/[a-z-]+\.riv$/.test(item.inspect)||!/^solid\/runtime\/[a-z-]+\.riv$/.test(item.runtime))continue;
+      galleryFiles.add(item.inspect);galleryFiles.add(item.runtime);solidRuntime.set(item.inspect,item.runtime);
+      const opt=document.createElement('option');opt.value=item.inspect;opt.textContent=item.name+' · whole-body';group.append(opt);
+    }
+    if(group.children.length)gallery.append(group);
+  }catch{}
+  try{
+    const items: {file:string;name:string}[]=await load('./gourds/index.json');
+    const group=document.createElement('optgroup');group.label='Original OpenRive gourds';
+    for(const item of items){
+      if(!/^gourds\/[a-z-]+\.riv$/.test(item.file))continue;
+      galleryFiles.add(item.file);const opt=document.createElement('option');opt.value=item.file;opt.textContent=item.name;group.append(opt);
+    }gallery.append(group);
+  }catch{}
+  gallery.disabled=false;
+}
+void populateGallery();
+const runtimeDownload=get<HTMLAnchorElement>('runtime-download');
+const runtimeLoad=get<HTMLButtonElement>('runtime-load');
 gallery.addEventListener('change', () => {
   const valid = galleryFiles.has(gallery.value);
   galleryLoad.disabled = !valid; galleryDownload.hidden = !valid;
+  const runtime=solidRuntime.get(gallery.value);
+  runtimeDownload.hidden=!runtime;runtimeLoad.hidden=!runtime;
+  if(runtime)runtimeDownload.href='./'+runtime;else runtimeDownload.removeAttribute('href');
   if(valid) galleryDownload.href = './' + gallery.value;
   else galleryDownload.removeAttribute('href');
 });
 galleryLoad.addEventListener('click', () => {if(galleryFiles.has(gallery.value)) void loadBundled(gallery.value);});
+runtimeLoad.addEventListener('click',()=>{const path=solidRuntime.get(gallery.value);if(path)void loadBundled(path);});
 accentInput.addEventListener('input', () => {if(accent) accent.value = (0xff000000 | Number.parseInt(accentInput.value.slice(1),16)) >>> 0;});
 get<HTMLInputElement>('background').addEventListener('input', (e) => {document.querySelector<HTMLElement>('.canvas-wrap')!.style.backgroundColor = (e.target as HTMLInputElement).value;});
 clear.addEventListener('click', () => { reset(); result.textContent = 'Avatar removed. Choose another .riv file.'; result.dataset.kind = ''; });
