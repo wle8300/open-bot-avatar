@@ -19,12 +19,16 @@ const n = (v:number) => String(Math.round(v*1e5)/1e5);
 const attr=(o:Record<string,number>)=>Object.entries(o).map(([k,v])=>k+'="'+n(v)+'"').join(' ');
 /** Keep the rounded cutout inside the authored silhouette even at grazing angles.
  * The generous rectangular bounds are conservative for capsule-shaped eyes. */
-function projectEye(g:Gourd,e:Gourd['eyes'][number],yaw:number,pitch:number) {
+function projectEye(g:Gourd,e:Gourd['eyes'][number],yaw:number,pitch:number,surface=false) {
   const theta=Math.asin(e.x/170),a=theta+yaw,z=Math.cos(a),depth=z*Math.cos(pitch);
   const visible=Math.max(.001,Math.min(1,depth/.24));
   let x=170*Math.sin(a),y=e.y-105*Math.sin(pitch)*z;
-  const roll=-.32*Math.sin(yaw)*Math.cos(pitch);
+  let roll=-.32*Math.sin(yaw)*Math.cos(pitch);
   let sx=Math.max(.03,z)*visible/Math.cos(theta),sy=visible*Math.max(.03,Math.cos(pitch));
+  if(surface){
+    const fitted=surfaceEye(g,e,yaw,pitch);
+    ({x,y,roll,sx,sy}=fitted);
+  }
   const verts=g.body[0]!.verts;
   function inside(px:number,py:number){
     let hit=false;
@@ -48,7 +52,60 @@ function projectEye(g:Gourd,e:Gourd['eyes'][number],yaw:number,pitch:number) {
   }
   return {x,y,roll,sx,sy};
 }
-function author(g:Gourd, motionPrototype=false):string {
+// Reconstruct an approximate pumpkin volume from the actual front outline.
+// Horizontal sections are ellipses; depth is inferred, not recoverable from SVG.
+const profiles=new Map<Gourd,{top:number;bottom:number;radius:(y:number)=>number}>();
+function bodyProfile(g:Gourd){
+  const cached=profiles.get(g);if(cached)return cached;
+  const verts=g.body[0]!.verts,top=-88,bottom=Math.max(...verts.map(v=>v.y));
+  const halfWidth=(y:number)=>{
+    const xs:number[]=[];
+    for(let i=0;i<verts.length;i++){
+      const a=verts[i]!,b=verts[(i+1)%verts.length]!;
+      if((a.y>y)!==(b.y>y))xs.push(a.x+(b.x-a.x)*(y-a.y)/(b.y-a.y));
+    }
+    return xs.length?Math.min(Math.max(...xs),-Math.min(...xs)):0;
+  };
+  // Stem is not part of the face-bearing body. Taper the shoulder into
+  // the upper pole, independently of the stem's asymmetric outline.
+  const raw=Array.from({length:Math.ceil(bottom-top)+1},(_,i)=>{
+    const y=Math.min(bottom-.001,top+i);
+    return Math.max(0,halfWidth(y))*Math.sqrt(Math.min(1,Math.max(0,(y-top)/16)))*Math.sqrt(Math.min(1,Math.max(0,(bottom-y)/8)));
+  });
+  const radius=(y:number)=>{
+    const u=Math.max(0,Math.min(raw.length-1,y-top)),i=Math.floor(u),f=u-i;
+    return raw[i]!+(raw[Math.min(i+1,raw.length-1)]!-raw[i]!)*f;
+  };
+  const profile={top,bottom,radius};profiles.set(g,profile);return profile;
+}
+function surfaceEye(g:Gourd,e:Gourd['eyes'][number],yaw:number,pitch:number){
+  const {top,bottom,radius}=bodyProfile(g),cy=(top+bottom)/2,ry=(bottom-top)/2;
+  const lat=Math.asin((cy-e.y)/ry),lon=Math.asin(e.x/radius(e.y));
+  const point=(longitude:number,latitude:number,Y:number,P:number)=>{
+    const u=Math.sin(longitude)*Math.cos(latitude),v=Math.sin(latitude),w=Math.cos(longitude)*Math.cos(latitude);
+    const a=u*Math.cos(Y)+w*Math.sin(Y),b=w*Math.cos(Y)-u*Math.sin(Y);
+    const h=v*Math.cos(P)+b*Math.sin(P),d=b*Math.cos(P)-v*Math.sin(P);
+    const y=cy-ry*h,r=radius(y),q=Math.hypot(a,d);
+    return {x:q>1e-6?r*a/q:0,y,z:q>1e-6?.72*r*d/q:0,depth:d};
+  };
+  const eps=.004;
+  const tangents=(Y:number,P:number)=>{
+    const a=point(lon-eps,lat,Y,P), b=point(lon+eps,lat,Y,P);
+    const c=point(lon,lat+eps,Y,P), d=point(lon,lat-eps,Y,P);
+    return {hx:b.x-a.x,hy:b.y-a.y,vx:d.x-c.x,vy:d.y-c.y};
+  };
+  const p=point(lon,lat,yaw,pitch),t=tangents(yaw,pitch),rest=tangents(0,0);
+  const vlen=Math.hypot(t.vx,t.vy),baseV=Math.hypot(rest.vx,rest.vy);
+  // Orthogonalize the horizontal projection relative to the eye's own
+  // vertical axis. The determinant fades naturally at a tangent/limb.
+  const det=t.hx*t.vy-t.hy*t.vx,baseDet=rest.hx*rest.vy-rest.hy*rest.vx;
+  const facing=Math.max(0,Math.min(1,p.depth/.15,det/(baseDet*.12)));
+  const sy=Math.max(.001,Math.min(1.5,vlen/baseV)*facing);
+  const sx=Math.max(.001,Math.min(1.5,Math.abs(det)/Math.max(.0001,vlen)/Math.max(.0001,Math.hypot(rest.hx,rest.hy)))*facing);
+  const roll=Math.max(-Math.PI/2,Math.min(Math.PI/2,Math.atan2(-t.vx,t.vy)))*facing;
+  return {x:p.x,y:p.y,roll,sx,sy};
+}
+function author(g:Gourd, motionPrototype=false, surface=false):string {
   const color='FF'+g.color.slice(1).toUpperCase();
   const lines=['<Rive version="1" kind="fragment">','<Artboard name="BotAvatar" id="0:2" width="512" height="512" defaultStateMachineId="0:3" viewModelId="0:10">','<Node name="Character rig" id="0:5" x="256" y="256">','<Shape name="Original Gourd silhouette" id="0:6">'];
   for(const contour of g.body){
@@ -111,7 +168,7 @@ function author(g:Gourd, motionPrototype=false):string {
       const scale=(f:number)=>i===2?1+.065*(.5-.5*Math.cos(tau*f/frames)):i===7?1+.035*Math.sin(Math.PI*f/frames):1;
       keyed(5,[[14,track(()=>256)],[15,track(f=>angles(f).roll)],[16,track(scale)],[17,track(scale)]]);
       g.eyes.forEach((e,iEye)=>{
-        const projected=(f:number)=>{const {yaw,pitch}=angles(f);return projectEye(g,e,yaw,pitch);};
+        const projected=(f:number)=>{const {yaw,pitch}=angles(f);return projectEye(g,e,yaw,pitch,surface);};
         const mood=i===0?.2:i===5?1.07:i===8?.67:1;
         keyed(20+iEye,[[13,track(f=>projected(f).x)],[14,track(f=>projected(f).y)],[15,track(f=>projected(f).roll)],[16,track(f=>projected(f).sx)],[17,track(f=>mood*blinking(f)*projected(f).sy)]]);
       });
@@ -141,7 +198,7 @@ function author(g:Gourd, motionPrototype=false):string {
     };
     keyed(5,[[14,()=>256],[15,()=>0],[16,()=>1],[17,()=>1]]);
     g.eyes.forEach((e,iEye)=>{
-      const project=(yaw:number,pitch:number)=>projectEye(g,e,yaw,pitch);
+      const project=(yaw:number,pitch:number)=>projectEye(g,e,yaw,pitch,surface);
       keyed(20+iEye,[[13,(y,p)=>project(y,p).x],[14,(y,p)=>project(y,p).y],[15,(y,p)=>project(y,p).roll],[16,(y,p)=>project(y,p).sx],[17,(y,p)=>project(y,p).sy]]);
     });
     lines.push('</LinearAnimation>');
@@ -161,6 +218,13 @@ function compile(source:string) {
   for(const ab of doc.artboards)for(const sm of ab.stateMachines)walk(sm);
   if(count!==8)throw Error('Expected eight explicit first-enum transitions, found '+count);
   return exportRiv(doc);
+}
+if(process.argv.includes('--surface-prototype')){
+  const source=author(gourds[0]!,true,true);
+  writeFileSync('reference/openrive/gourd-surface-prototype.rml',source);
+  writeFileSync('public/gourd-surface-prototype.riv',compile(source));
+  console.log('Authored surface-aware Gourd prototype.');
+  process.exit(0);
 }
 if(process.argv.includes('--motion-prototype')){
   const g=gourds[0]!;

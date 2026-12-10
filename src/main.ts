@@ -221,7 +221,7 @@ get('sample').addEventListener('click', () => void loadBundled('gourd-reference-
 const gallery = get<HTMLSelectElement>('gallery');
 const galleryLoad = get<HTMLButtonElement>('gallery-load');
 const galleryDownload = get<HTMLAnchorElement>('gallery-download');
-const galleryFiles = new Set(['openrive-robot.riv','gourd-motion-prototype.riv']);
+const galleryFiles = new Set(['openrive-robot.riv','gourd-motion-prototype.riv','gourd-surface-prototype.riv']);
 void fetch(new URL('./gourds/index.json',document.baseURI)).then(r => r.json()).then((items: {file:string;name:string}[]) => {
   for(const item of items){
     if(!/^gourds\/[a-z-]+\.riv$/.test(item.file)) continue;

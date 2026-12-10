@@ -1,8 +1,9 @@
 import {expect,test} from '@playwright/test';
 
-test('drag and sliders orbit real authored eye poses, wheel zooms, activity resumes',async({page})=>{
+for(const asset of ['gourd-motion-prototype.riv','gourd-surface-prototype.riv']){
+test(asset+' drag and sliders orbit real authored eye poses, wheel zooms, activity resumes',async({page})=>{
   await page.goto('/');
-  await page.getByLabel('OpenRive character gallery').selectOption('gourd-motion-prototype.riv');
+  await page.getByLabel('OpenRive character gallery').selectOption(asset);
   await page.getByRole('button',{name:'Load character'}).click();
   await expect(page.locator('#result')).toContainText('Activity contract detected');
   const canvas=page.locator('canvas'), wrap=page.locator('.canvas-wrap');
@@ -46,9 +47,9 @@ test('drag and sliders orbit real authored eye poses, wheel zooms, activity resu
   await expect(page.locator('#zoom')).toBeVisible();
 });
 
-test('steep pitch never produces stray opaque pixels outside the body',async({page})=>{
+test(asset+' steep pitch never produces stray opaque pixels outside the body',async({page})=>{
   await page.goto('/');
-  await page.getByLabel('OpenRive character gallery').selectOption('gourd-motion-prototype.riv');
+  await page.getByLabel('OpenRive character gallery').selectOption(asset);
   await page.getByRole('button',{name:'Load character'}).click();
   await expect(page.locator('#result')).toContainText('Activity contract detected');
   const canvas=page.locator('canvas');
@@ -70,3 +71,5 @@ test('steep pitch never produces stray opaque pixels outside the body',async({pa
     }
   }
 });
+
+}

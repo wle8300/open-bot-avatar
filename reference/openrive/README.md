@@ -50,3 +50,18 @@ Manual inspection stops normal activity playback until Resume animation or
 an activity button is pressed. Zoom is a preview-only transform; it works
 with every avatar. This optional inspector convention is not a requirement
 of the avatar specification and uses the pinned browser runtime's scrub API.
+
+### Experimental surface-aware alternative
+
+**Gourd Bot · surface prototype** is a separate candidate. Generate it with
+`bun tools/author-openrive.ts /path/to/OpenRive --surface-prototype`.
+It reconstructs a face-bearing volume from the original front contour's
+horizontal cross-sections, with inferred elliptical depth and a tapered
+shoulder cap below the stem. Its eye anchors follow the cross-sections;
+projected local tangent directions determine eye tilt, width and height.
+The front silhouette remains fixed, and the unknown depth is an authoring
+assumption, not a recovered 3D model. Eyes fade at the limb and are bounded
+inside the original contour. The earlier spherical prototype is retained
+for direct comparison. Both export ordinary self-contained Rive animations.
+No STL/GLB/OBJ import is supported by the pinned OpenRive source used here;
+a genuine 3D source model would require an offline projection/bake pipeline.

@@ -1,13 +1,14 @@
 import {test,expect} from '@playwright/test';
 import {ACTIVITIES} from '../src/contract';
 
-test('motion prototype: listening scale, blink, back-face, interrupted state changes',async({page})=>{
-  test.setTimeout(35_000);
+for (const asset of ['gourd-motion-prototype.riv','gourd-surface-prototype.riv']) {
+test(asset+' motion prototype: listening scale, blink, back-face, interrupted state changes',async({page})=>{
+  test.setTimeout(50_000);
   await page.goto('/');
-  await page.getByLabel('OpenRive character gallery').selectOption('gourd-motion-prototype.riv');
+  await page.getByLabel('OpenRive character gallery').selectOption(asset);
   await page.getByRole('button',{name:'Load character'}).click();
   await expect(page.locator('#result')).toContainText('Activity contract detected');
-  await expect(page.locator('#filename')).toHaveText('gourd-motion-prototype.riv');
+  await expect(page.locator('#filename')).toHaveText(asset);
   await page.locator('canvas').evaluate(c=>{c.style.width='192px';c.style.height='192px';});
   const stats=await page.evaluate(async({states})=>{
     const canvas=document.querySelector('canvas')!;
@@ -45,3 +46,5 @@ test('motion prototype: listening scale, blink, back-face, interrupted state cha
   expect(stats.status).toBe('Listening');
   expect(stats.settled.holes).toBeGreaterThan(100);
 });
+
+}
