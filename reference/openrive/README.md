@@ -17,3 +17,10 @@ The 33 silhouettes include the main logo character plus all current species. Bod
 These are candidate replacement files only. **Do not delete or replace Gourd Bot's SVG implementation until separate native and web visual, interaction, performance and accessibility checks pass and the owner intentionally approves migration.**
 
 The original official Rive free-plan test asset remains separately available and unchanged, including its splash screen. No existing export has been modified to remove a watermark.
+
+## Browser evidence — 2026-12-10
+
+- 33/33 candidates opened in the same public playground using the standard named enum. The full stress test sent every ordered activity pair (72 × 33 = 2,376 pairs), approximately 30 ms between requests, at 192 px avatar size. Each candidate rendered roughly 304 sampled frames; no blank artwork or >12 px adjacent-frame centroid jump. Largest observed centroid jump was about 1.2 px. This is an avatar-size browser measurement, not proof of perfect visual continuity on all platforms.
+- All 33 idle renders were compared against the original SVG-derived silhouette and transparent eye cutouts: worst binary alpha-mask intersection-over-union was 0.9970 (99.70%). Every eye center was transparent.
+- The independently authored robot reached its first enum state visibly; the optional Gourd accent binding changed actual rendered pixels without reloading the avatar. All seven Chromium tests passed in 3.2 minutes.
+- The official free-plan sample retains its splash; fresh OpenRive-authored assets showed no splash. Native runtime, actual Gourd host activity, and independent visual-editor authoring still need separate verification. Do not migrate the SVG renderer yet.
