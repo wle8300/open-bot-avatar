@@ -7,6 +7,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import {makeSolidRig,SOLID_VERTICES} from './solid-gourd';
+import {successPose,fitSuccessPose} from './success-pose';
 
 const root = process.argv[2];
 if (!root) throw Error('Pass the OpenRive checkout directory.');
@@ -185,13 +186,16 @@ function author(g:Gourd, motionPrototype=false, surface=false, solidVolume=false
       };
       const angles=(f:number)=>{
         const t=f/frames;
+        if(i===7&&solid){const {yaw,pitch,roll}=successPose(t);return {yaw,pitch,roll};}
         if(i===4)return {yaw:tau*t,pitch:.30*Math.sin(tau*t),roll:.15*Math.sin(tau*t)};
         if(i===3)return {yaw:curve([0,-.65,-.65,.18,.15,0],t),pitch:curve([0,-.48,-.48,.35,.65,0],t),roll:.16*Math.sin(tau*t)};
         if(i===2)return {yaw:.09*Math.sin(tau*t),pitch:0,roll:0};
         return {yaw:i===0?0:.13*Math.sin(tau*t),pitch:i===0?0:.09*Math.sin(tau*t),roll:i===0?0:.025*Math.sin(tau*t)};
       };
       const scale=(f:number)=>i===2?1+.065*(.5-.5*Math.cos(tau*f/frames)):i===7?1+.035*Math.sin(Math.PI*f/frames):1;
-      keyed(5,[[14,track(()=>256)],[15,track(f=>angles(f).roll)],[16,track(scale)],[17,track(scale)]]);
+      const celebrate=i===7&&!!solid;
+      const celebration=celebrate?sample.map(f=>{const p=successPose(f/frames);return fitSuccessPose(p,solid!.silhouette(p.yaw,p.pitch));}):[];
+      keyed(5,[[14,track(f=>256+(celebrate?celebration[f]!.lift:0))],[15,track(f=>angles(f).roll)],[16,track(f=>celebrate?celebration[f]!.sx:scale(f))],[17,track(f=>celebrate?celebration[f]!.sy:scale(f))]]);
       if(solid){
         // Sample the changing outline at 10 fps; interpolate between poses.
         const poses=sample.filter(f=>f%6===0||f===frames).map(f=>({f,pts:solid.silhouette(angles(f).yaw,angles(f).pitch)}));
@@ -200,7 +204,7 @@ function author(g:Gourd, motionPrototype=false, surface=false, solidVolume=false
       g.eyes.forEach((e,iEye)=>{
         const projected=(f:number)=>{const {yaw,pitch}=angles(f);return projectEye(g,e,yaw,pitch,surface,solid);};
         const mood=i===0?.2:i===5?1.07:i===8?.67:1;
-        keyed(20+iEye,[[13,track(f=>projected(f).x)],[14,track(f=>projected(f).y)],[15,track(f=>projected(f).roll)],[16,track(f=>projected(f).sx)],[17,track(f=>mood*blinking(f)*projected(f).sy)]]);
+        keyed(20+iEye,[[13,track(f=>projected(f).x)],[14,track(f=>projected(f).y)],[15,track(f=>projected(f).roll)],[16,track(f=>projected(f).sx)],[17,track(f=>mood*(celebrate?successPose(f/frames).eye:blinking(f))*projected(f).sy)]]);
       });
     }else{
     keyed(5,[[14,loop(256+y!,256+y!-breath!)],[15,loop(rot!,rot!+breath!*.004)],[16,loop(1,1+breath!*.002)],[17,loop(1,1-breath!*.002)]]);

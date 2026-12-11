@@ -5,8 +5,8 @@
     "color": "#E0B701",
     "runtime": "solid/runtime/gourd-bot.riv",
     "inspect": "solid/inspect/gourd-bot.riv",
-    "runtimeBytes": 156434,
-    "inspectBytes": 3936826
+    "runtimeBytes": 165450,
+    "inspectBytes": 3945842
   },
   {
     "id": "field-pumpkin",
@@ -14,8 +14,8 @@
     "color": "#FF6B57",
     "runtime": "solid/runtime/field-pumpkin.riv",
     "inspect": "solid/inspect/field-pumpkin.riv",
-    "runtimeBytes": 163878,
-    "inspectBytes": 2065193
+    "runtimeBytes": 172563,
+    "inspectBytes": 2073878
   },
   {
     "id": "cinderella",
@@ -23,8 +23,8 @@
     "color": "#FF9F1C",
     "runtime": "solid/runtime/cinderella.riv",
     "inspect": "solid/inspect/cinderella.riv",
-    "runtimeBytes": 161605,
-    "inspectBytes": 2062340
+    "runtimeBytes": 169615,
+    "inspectBytes": 2070350
   },
   {
     "id": "jarrahdale",
@@ -32,8 +32,8 @@
     "color": "#FFD23F",
     "runtime": "solid/runtime/jarrahdale.riv",
     "inspect": "solid/inspect/jarrahdale.riv",
-    "runtimeBytes": 156684,
-    "inspectBytes": 2057609
+    "runtimeBytes": 164468,
+    "inspectBytes": 2065393
   },
   {
     "id": "jack-be-little",
@@ -41,8 +41,8 @@
     "color": "#C3E44A",
     "runtime": "solid/runtime/jack-be-little.riv",
     "inspect": "solid/inspect/jack-be-little.riv",
-    "runtimeBytes": 161867,
-    "inspectBytes": 2062562
+    "runtimeBytes": 170359,
+    "inspectBytes": 2071054
   },
   {
     "id": "atlantic-giant",
@@ -50,8 +50,8 @@
     "color": "#4CD38A",
     "runtime": "solid/runtime/atlantic-giant.riv",
     "inspect": "solid/inspect/atlantic-giant.riv",
-    "runtimeBytes": 156514,
-    "inspectBytes": 2057649
+    "runtimeBytes": 164562,
+    "inspectBytes": 2065697
   },
   {
     "id": "cheese-wheel",
@@ -59,8 +59,8 @@
     "color": "#2EC4B6",
     "runtime": "solid/runtime/cheese-wheel.riv",
     "inspect": "solid/inspect/cheese-wheel.riv",
-    "runtimeBytes": 168583,
-    "inspectBytes": 2069778
+    "runtimeBytes": 176868,
+    "inspectBytes": 2078063
   },
   {
     "id": "fairytale",
@@ -68,8 +68,8 @@
     "color": "#3BB5FF",
     "runtime": "solid/runtime/fairytale.riv",
     "inspect": "solid/inspect/fairytale.riv",
-    "runtimeBytes": 163931,
-    "inspectBytes": 2064686
+    "runtimeBytes": 172059,
+    "inspectBytes": 2072814
   },
   {
     "id": "kabocha",
@@ -77,8 +77,8 @@
     "color": "#5B8CFF",
     "runtime": "solid/runtime/kabocha.riv",
     "inspect": "solid/inspect/kabocha.riv",
-    "runtimeBytes": 158488,
-    "inspectBytes": 2059643
+    "runtimeBytes": 166798,
+    "inspectBytes": 2067953
   },
   {
     "id": "buttercup",
@@ -86,8 +86,8 @@
     "color": "#8C6BFF",
     "runtime": "solid/runtime/buttercup.riv",
     "inspect": "solid/inspect/buttercup.riv",
-    "runtimeBytes": 165092,
-    "inspectBytes": 2066207
+    "runtimeBytes": 173798,
+    "inspectBytes": 2074913
   },
   {
     "id": "turks-turban",
@@ -95,8 +95,8 @@
     "color": "#C774F0",
     "runtime": "solid/runtime/turks-turban.riv",
     "inspect": "solid/inspect/turks-turban.riv",
-    "runtimeBytes": 157273,
-    "inspectBytes": 2058288
+    "runtimeBytes": 165387,
+    "inspectBytes": 2066402
   },
   {
     "id": "acorn",
@@ -104,8 +104,8 @@
     "color": "#FF6FB5",
     "runtime": "solid/runtime/acorn.riv",
     "inspect": "solid/inspect/acorn.riv",
-    "runtimeBytes": 156755,
-    "inspectBytes": 2057730
+    "runtimeBytes": 165397,
+    "inspectBytes": 2066372
   },
   {
     "id": "sweet-dumpling",
@@ -113,8 +113,8 @@
     "color": "#FF8FA3",
     "runtime": "solid/runtime/sweet-dumpling.riv",
     "inspect": "solid/inspect/sweet-dumpling.riv",
-    "runtimeBytes": 164551,
-    "inspectBytes": 2066336
+    "runtimeBytes": 172795,
+    "inspectBytes": 2074580
   },
   {
     "id": "carnival",
@@ -122,8 +122,8 @@
     "color": "#E2483D",
     "runtime": "solid/runtime/carnival.riv",
     "inspect": "solid/inspect/carnival.riv",
-    "runtimeBytes": 165847,
-    "inspectBytes": 2067142
+    "runtimeBytes": 174598,
+    "inspectBytes": 2075893
   },
   {
     "id": "pattypan",
@@ -131,8 +131,8 @@
     "color": "#F2A65A",
     "runtime": "solid/runtime/pattypan.riv",
     "inspect": "solid/inspect/pattypan.riv",
-    "runtimeBytes": 166300,
-    "inspectBytes": 2068015
+    "runtimeBytes": 174887,
+    "inspectBytes": 2076602
   },
   {
     "id": "gold-nugget",
@@ -140,8 +140,8 @@
     "color": "#7ED957",
     "runtime": "solid/runtime/gold-nugget.riv",
     "inspect": "solid/inspect/gold-nugget.riv",
-    "runtimeBytes": 159571,
-    "inspectBytes": 2060866
+    "runtimeBytes": 168066,
+    "inspectBytes": 2069361
   },
   {
     "id": "red-kuri",
@@ -149,8 +149,8 @@
     "color": "#00A6A6",
     "runtime": "solid/runtime/red-kuri.riv",
     "inspect": "solid/inspect/red-kuri.riv",
-    "runtimeBytes": 157636,
-    "inspectBytes": 2058871
+    "runtimeBytes": 165663,
+    "inspectBytes": 2066898
   },
   {
     "id": "apple-gourd",
@@ -158,8 +158,8 @@
     "color": "#3A7BD5",
     "runtime": "solid/runtime/apple-gourd.riv",
     "inspect": "solid/inspect/apple-gourd.riv",
-    "runtimeBytes": 164874,
-    "inspectBytes": 2066109
+    "runtimeBytes": 173340,
+    "inspectBytes": 2074575
   },
   {
     "id": "pear-gourd",
@@ -167,8 +167,8 @@
     "color": "#6C4AB6",
     "runtime": "solid/runtime/pear-gourd.riv",
     "inspect": "solid/inspect/pear-gourd.riv",
-    "runtimeBytes": 160428,
-    "inspectBytes": 2061523
+    "runtimeBytes": 169083,
+    "inspectBytes": 2070178
   },
   {
     "id": "nest-egg",
@@ -176,8 +176,8 @@
     "color": "#B8336A",
     "runtime": "solid/runtime/nest-egg.riv",
     "inspect": "solid/inspect/nest-egg.riv",
-    "runtimeBytes": 160289,
-    "inspectBytes": 2061564
+    "runtimeBytes": 169349,
+    "inspectBytes": 2070624
   },
   {
     "id": "orange-ball",
@@ -185,8 +185,8 @@
     "color": "#9AD1D4",
     "runtime": "solid/runtime/orange-ball.riv",
     "inspect": "solid/inspect/orange-ball.riv",
-    "runtimeBytes": 157968,
-    "inspectBytes": 2059143
+    "runtimeBytes": 166742,
+    "inspectBytes": 2067917
   },
   {
     "id": "crown-of-thorns",
@@ -194,8 +194,8 @@
     "color": "#FF6B57",
     "runtime": "solid/runtime/crown-of-thorns.riv",
     "inspect": "solid/inspect/crown-of-thorns.riv",
-    "runtimeBytes": 173442,
-    "inspectBytes": 2075537
+    "runtimeBytes": 182181,
+    "inspectBytes": 2084276
   },
   {
     "id": "warted",
@@ -203,8 +203,8 @@
     "color": "#FF9F1C",
     "runtime": "solid/runtime/warted.riv",
     "inspect": "solid/inspect/warted.riv",
-    "runtimeBytes": 163754,
-    "inspectBytes": 2065469
+    "runtimeBytes": 172070,
+    "inspectBytes": 2073785
   },
   {
     "id": "galeux",
@@ -212,8 +212,8 @@
     "color": "#FFD23F",
     "runtime": "solid/runtime/galeux.riv",
     "inspect": "solid/inspect/galeux.riv",
-    "runtimeBytes": 162568,
-    "inspectBytes": 2063823
+    "runtimeBytes": 170643,
+    "inspectBytes": 2071898
   },
   {
     "id": "chioggia",
@@ -221,8 +221,8 @@
     "color": "#C3E44A",
     "runtime": "solid/runtime/chioggia.riv",
     "inspect": "solid/inspect/chioggia.riv",
-    "runtimeBytes": 158221,
-    "inspectBytes": 2059246
+    "runtimeBytes": 166682,
+    "inspectBytes": 2067707
   },
   {
     "id": "kettle-gourd",
@@ -230,8 +230,8 @@
     "color": "#4CD38A",
     "runtime": "solid/runtime/kettle-gourd.riv",
     "inspect": "solid/inspect/kettle-gourd.riv",
-    "runtimeBytes": 158506,
-    "inspectBytes": 2059561
+    "runtimeBytes": 166968,
+    "inspectBytes": 2068023
   },
   {
     "id": "birdhouse",
@@ -239,8 +239,8 @@
     "color": "#2EC4B6",
     "runtime": "solid/runtime/birdhouse.riv",
     "inspect": "solid/inspect/birdhouse.riv",
-    "runtimeBytes": 158506,
-    "inspectBytes": 2059521
+    "runtimeBytes": 167143,
+    "inspectBytes": 2068158
   },
   {
     "id": "canteen",
@@ -248,8 +248,8 @@
     "color": "#3BB5FF",
     "runtime": "solid/runtime/canteen.riv",
     "inspect": "solid/inspect/canteen.riv",
-    "runtimeBytes": 157940,
-    "inspectBytes": 2059195
+    "runtimeBytes": 166428,
+    "inspectBytes": 2067683
   },
   {
     "id": "bushel",
@@ -257,8 +257,8 @@
     "color": "#5B8CFF",
     "runtime": "solid/runtime/bushel.riv",
     "inspect": "solid/inspect/bushel.riv",
-    "runtimeBytes": 160901,
-    "inspectBytes": 2061916
+    "runtimeBytes": 169158,
+    "inspectBytes": 2070173
   },
   {
     "id": "spinning-top",
@@ -266,8 +266,8 @@
     "color": "#8C6BFF",
     "runtime": "solid/runtime/spinning-top.riv",
     "inspect": "solid/inspect/spinning-top.riv",
-    "runtimeBytes": 158902,
-    "inspectBytes": 2059957
+    "runtimeBytes": 167222,
+    "inspectBytes": 2068277
   },
   {
     "id": "winter-melon",
@@ -275,8 +275,8 @@
     "color": "#C774F0",
     "runtime": "solid/runtime/winter-melon.riv",
     "inspect": "solid/inspect/winter-melon.riv",
-    "runtimeBytes": 162409,
-    "inspectBytes": 2063764
+    "runtimeBytes": 170963,
+    "inspectBytes": 2072318
   },
   {
     "id": "gem-squash",
@@ -284,8 +284,8 @@
     "color": "#FF6FB5",
     "runtime": "solid/runtime/gem-squash.riv",
     "inspect": "solid/inspect/gem-squash.riv",
-    "runtimeBytes": 160058,
-    "inspectBytes": 2061313
+    "runtimeBytes": 168747,
+    "inspectBytes": 2070002
   },
   {
     "id": "mouse-melon",
@@ -293,7 +293,7 @@
     "color": "#FF8FA3",
     "runtime": "solid/runtime/mouse-melon.riv",
     "inspect": "solid/inspect/mouse-melon.riv",
-    "runtimeBytes": 156360,
-    "inspectBytes": 2057575
+    "runtimeBytes": 164999,
+    "inspectBytes": 2066214
   }
 ]
