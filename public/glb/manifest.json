@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "profile": "glb",
+  "model": "avatar.glb",
+  "transitionMs": 180,
+  "states": {
+    "inactive": {
+      "clip": "inactive",
+      "loop": true
+    },
+    "idle": {
+      "clip": "idle",
+      "loop": true
+    },
+    "listening": {
+      "clip": "listening",
+      "loop": true
+    },
+    "thinking": {
+      "clip": "thinking",
+      "loop": true
+    },
+    "working": {
+      "clip": "working",
+      "loop": true
+    },
+    "awaitingApproval": {
+      "clip": "awaitingApproval",
+      "loop": true
+    },
+    "responding": {
+      "clip": "responding",
+      "loop": true
+    },
+    "success": {
+      "clip": "success",
+      "loop": false
+    },
+    "error": {
+      "clip": "error",
+      "loop": false
+    }
+  }
+}

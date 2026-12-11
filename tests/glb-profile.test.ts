@@ -1,0 +1,10 @@
+import { expect, test } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { AnimationClip, Object3D, NumberKeyframeTrack } from 'three';
+import { inspectGlb, validateGlbManifest } from '../src/glb-profile';
+import { GlbPlayer } from '../src/glb-player';
+import { ACTIVITIES } from '../src/contract';
+const bytes=readFileSync(new URL('../public/glb/avatar.glb',import.meta.url));
+const m=JSON.parse(readFileSync(new URL('../public/glb/manifest.json',import.meta.url),'utf8'));
+test('reference bytes and nine clip mappings validate',()=>{expect(validateGlbManifest(m,inspectGlb(Uint8Array.from(bytes).buffer).clipNames).profile).toBe('glb');expect(()=>inspectGlb(new ArrayBuffer(30))).toThrow();expect(()=>validateGlbManifest({...m,states:{idle:m.states.idle}})).toThrow();});
+test('all rapid interruptions preserve normalized blend and converge on latest activity',()=>{const o=new Object3D();const clips=ACTIVITIES.map((a,i)=>new AnimationClip(a,1,[new NumberKeyframeTrack('.position[x]',[0,1],[i,i+1])]));const p=new GlbPlayer(o,clips,m);for(const a of ACTIVITIES)for(const b of ACTIVITIES){p.setActivity(a);p.tick(.04);const before=p.snapshot();p.setActivity(b);p.tick(0);expect(p.snapshot()).toEqual(before);p.tick(.03);expect(Object.values(p.snapshot()).reduce((x,y)=>x+y,0)).toBeCloseTo(1,6);}p.setActivity('listening');for(let i=0;i<6;i++)p.tick(.05);expect(p.snapshot().listening).toBe(1);p.dispose();});

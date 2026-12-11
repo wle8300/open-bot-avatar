@@ -1,0 +1,614 @@
+{
+  "version": 1,
+  "profile": "glb-choreography",
+  "fps": 30,
+  "transitionMs": 180,
+  "controls": {
+    "turn": {
+      "node": "Reference",
+      "property": "quaternion",
+      "neutral": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "breath": {
+      "node": "Reference",
+      "property": "scale",
+      "neutral": [
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "states": {
+    "inactive": {
+      "durationMs": 1400,
+      "loop": true,
+      "tracks": {
+        "turn": [
+          {
+            "atMs": 0,
+            "value": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "atMs": 700,
+            "value": [
+              0,
+              0.0,
+              0,
+              1.0
+            ],
+            "ease": "smoothstep"
+          },
+          {
+            "atMs": 1400,
+            "value": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "ease": "smoothstep"
+          }
+        ],
+        "breath": [
+          {
+            "atMs": 0,
+            "value": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "atMs": 700,
+            "value": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "ease": "smoothstep"
+          },
+          {
+            "atMs": 1400,
+            "value": [
+              1,
+              1,
+              1
+            ],
+            "ease": "smoothstep"
+          }
+        ]
+      }
+    },
+    "idle": {
+      "durationMs": 1400,
+      "loop": true,
+      "tracks": {
+        "turn": [
+          {
+            "atMs": 0,
+            "value": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "atMs": 700,
+            "value": [
+              0,
+              0.04997916927067833,
+              0,
+              0.9987502603949663
+            ],
+            "ease": "smoothstep"
+          },
+          {
+            "atMs": 1400,
+            "value": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "ease": "smoothstep"
+          }
+        ],
+        "breath": [
+          {
+            "atMs": 0,
+            "value": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "atMs": 700,
+            "value": [
+              1.012,
+              0.988,
+              1.012
+            ],
+            "ease": "smoothstep"
+          },
+          {
+            "atMs": 1400,
+            "value": [
+              1,
+              1,
+              1
+            ],
+            "ease": "smoothstep"
+          }
+        ]
+      }
+    },
+    "listening": {
+      "durationMs": 1400,
+      "loop": true,
+      "tracks": {
+        "turn": [
+          {
+            "atMs": 0,
+            "value": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "atMs": 700,
+            "value": [
+              0,
+              0.09983341664682815,
+              0,
+              0.9950041652780258
+            ],
+            "ease": "smoothstep"
+          },
+          {
+            "atMs": 1400,
+            "value": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "ease": "smoothstep"
+          }
+        ],
+        "breath": [
+          {
+            "atMs": 0,
+            "value": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "atMs": 700,
+            "value": [
+              1.024,
+              0.976,
+              1.024
+            ],
+            "ease": "smoothstep"
+          },
+          {
+            "atMs": 1400,
+            "value": [
+              1,
+              1,
+              1
+            ],
+            "ease": "smoothstep"
+          }
+        ]
+      }
+    },
+    "thinking": {
+      "durationMs": 1400,
+      "loop": true,
+      "tracks": {
+        "turn": [
+          {
+            "atMs": 0,
+            "value": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "atMs": 700,
+            "value": [
+              0,
+              -0.15931820661424598,
+              0,
+              0.9872272833756269
+            ],
+            "ease": "smoothstep"
+          },
+          {
+            "atMs": 1400,
+            "value": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "ease": "smoothstep"
+          }
+        ],
+        "breath": [
+          {
+            "atMs": 0,
+            "value": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "atMs": 700,
+            "value": [
+              1.0384,
+              0.9616,
+              1.0384
+            ],
+            "ease": "smoothstep"
+          },
+          {
+            "atMs": 1400,
+            "value": [
+              1,
+              1,
+              1
+            ],
+            "ease": "smoothstep"
+          }
+        ]
+      }
+    },
+    "working": {
+      "durationMs": 1400,
+      "loop": true,
+      "tracks": {
+        "turn": [
+          {
+            "atMs": 0,
+            "value": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "atMs": 700,
+            "value": [
+              0,
+              0.27154693695611287,
+              0,
+              0.962425197628238
+            ],
+            "ease": "smoothstep"
+          },
+          {
+            "atMs": 1400,
+            "value": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "ease": "smoothstep"
+          }
+        ],
+        "breath": [
+          {
+            "atMs": 0,
+            "value": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "atMs": 700,
+            "value": [
+              1.066,
+              0.9339999999999999,
+              1.066
+            ],
+            "ease": "smoothstep"
+          },
+          {
+            "atMs": 1400,
+            "value": [
+              1,
+              1,
+              1
+            ],
+            "ease": "smoothstep"
+          }
+        ]
+      }
+    },
+    "awaitingApproval": {
+      "durationMs": 1400,
+      "loop": true,
+      "tracks": {
+        "turn": [
+          {
+            "atMs": 0,
+            "value": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "atMs": 700,
+            "value": [
+              0,
+              -0.07492970727274234,
+              0,
+              0.9971888181122075
+            ],
+            "ease": "smoothstep"
+          },
+          {
+            "atMs": 1400,
+            "value": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "ease": "smoothstep"
+          }
+        ],
+        "breath": [
+          {
+            "atMs": 0,
+            "value": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "atMs": 700,
+            "value": [
+              1.018,
+              0.982,
+              1.018
+            ],
+            "ease": "smoothstep"
+          },
+          {
+            "atMs": 1400,
+            "value": [
+              1,
+              1,
+              1
+            ],
+            "ease": "smoothstep"
+          }
+        ]
+      }
+    },
+    "responding": {
+      "durationMs": 1400,
+      "loop": true,
+      "tracks": {
+        "turn": [
+          {
+            "atMs": 0,
+            "value": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "atMs": 700,
+            "value": [
+              0,
+              0.14943813247359922,
+              0,
+              0.9887710779360422
+            ],
+            "ease": "smoothstep"
+          },
+          {
+            "atMs": 1400,
+            "value": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "ease": "smoothstep"
+          }
+        ],
+        "breath": [
+          {
+            "atMs": 0,
+            "value": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "atMs": 700,
+            "value": [
+              1.036,
+              0.964,
+              1.036
+            ],
+            "ease": "smoothstep"
+          },
+          {
+            "atMs": 1400,
+            "value": [
+              1,
+              1,
+              1
+            ],
+            "ease": "smoothstep"
+          }
+        ]
+      }
+    },
+    "success": {
+      "durationMs": 1400,
+      "loop": false,
+      "tracks": {
+        "turn": [
+          {
+            "atMs": 0,
+            "value": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "atMs": 700,
+            "value": [
+              0,
+              0.24740395925452294,
+              0,
+              0.9689124217106447
+            ],
+            "ease": "smoothstep"
+          },
+          {
+            "atMs": 1400,
+            "value": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "ease": "smoothstep"
+          }
+        ],
+        "breath": [
+          {
+            "atMs": 0,
+            "value": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "atMs": 700,
+            "value": [
+              1.06,
+              0.94,
+              1.06
+            ],
+            "ease": "smoothstep"
+          },
+          {
+            "atMs": 1400,
+            "value": [
+              1,
+              1,
+              1
+            ],
+            "ease": "smoothstep"
+          }
+        ]
+      }
+    },
+    "error": {
+      "durationMs": 1400,
+      "loop": false,
+      "tracks": {
+        "turn": [
+          {
+            "atMs": 0,
+            "value": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "atMs": 700,
+            "value": [
+              0,
+              -0.17410813759359595,
+              0,
+              0.9847265389049334
+            ],
+            "ease": "smoothstep"
+          },
+          {
+            "atMs": 1400,
+            "value": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "ease": "smoothstep"
+          }
+        ],
+        "breath": [
+          {
+            "atMs": 0,
+            "value": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "atMs": 700,
+            "value": [
+              1.042,
+              0.958,
+              1.042
+            ],
+            "ease": "smoothstep"
+          },
+          {
+            "atMs": 1400,
+            "value": [
+              1,
+              1,
+              1
+            ],
+            "ease": "smoothstep"
+          }
+        ]
+      }
+    }
+  }
+}

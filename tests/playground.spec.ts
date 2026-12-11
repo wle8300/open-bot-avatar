@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 test('reject invalid files and keeps playback controls disabled', async ({ page }) => {
   const network: string[] = [];
   page.on('request', r => network.push(r.url()));
-  await page.goto('/');
+  await page.goto('/?gallery=all');
   await expect(page.getByRole('heading', { name: 'Bring your avatar to life.' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Thinking', exact: true })).toBeDisabled();
   await page.locator('#file').setInputFiles({name:'bad.riv', mimeType:'application/octet-stream', buffer:Buffer.from('BAD!')});
@@ -17,7 +17,7 @@ test('reject invalid files and keeps playback controls disabled', async ({ page 
 
 test('reference avatar: real file, all states, stress and unload', async ({ page }) => {
   const reference = process.env.GOURD_TEST_RIVE_AVATAR || resolve('public/gourd-reference-avatar.riv');
-  await page.goto('/');
+  await page.goto('/?gallery=all');
   await page.locator('#file').setInputFiles(reference);
   await expect(page.locator('#result')).toContainText('Activity contract detected');
   if (!process.env.GOURD_TEST_RIVE_AVATAR) {
@@ -42,7 +42,7 @@ test('reference avatar: real file, all states, stress and unload', async ({ page
 });
 
  test("included reference opens without a local file picker", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/?gallery=all");
   await page.getByRole("button", {name:"Try reference avatar"}).click();
   await expect(page.locator("#result")).toContainText("Activity contract detected");
   await expect(page.getByRole("link", {name:"Download .riv"})).toHaveAttribute("download", "");

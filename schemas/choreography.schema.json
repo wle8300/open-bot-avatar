@@ -1,0 +1,190 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/wle8300/open-bot-avatar/main/schemas/choreography.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "profile",
+    "fps",
+    "transitionMs",
+    "controls",
+    "states"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "profile": {
+      "const": "glb-choreography"
+    },
+    "fps": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 60
+    },
+    "transitionMs": {
+      "type": "number",
+      "minimum": 50,
+      "maximum": 500
+    },
+    "controls": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 128,
+      "propertyNames": {
+        "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,63}$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/control"
+      }
+    },
+    "states": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "inactive",
+        "idle",
+        "listening",
+        "thinking",
+        "working",
+        "awaitingApproval",
+        "responding",
+        "success",
+        "error"
+      ],
+      "properties": {
+        "inactive": {
+          "$ref": "#/$defs/state"
+        },
+        "idle": {
+          "$ref": "#/$defs/state"
+        },
+        "listening": {
+          "$ref": "#/$defs/state"
+        },
+        "thinking": {
+          "$ref": "#/$defs/state"
+        },
+        "working": {
+          "$ref": "#/$defs/state"
+        },
+        "awaitingApproval": {
+          "$ref": "#/$defs/state"
+        },
+        "responding": {
+          "$ref": "#/$defs/state"
+        },
+        "success": {
+          "$ref": "#/$defs/state"
+        },
+        "error": {
+          "$ref": "#/$defs/state"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "control": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "node",
+        "property",
+        "neutral"
+      ],
+      "properties": {
+        "node": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "\\S"
+        },
+        "property": {
+          "enum": [
+            "position",
+            "quaternion",
+            "scale",
+            "morphTargetInfluences"
+          ]
+        },
+        "neutral": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -10000,
+            "maximum": 10000
+          },
+          "minItems": 1,
+          "maxItems": 64
+        }
+      }
+    },
+    "key": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "atMs",
+        "value"
+      ],
+      "properties": {
+        "atMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 30000
+        },
+        "value": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -10000,
+            "maximum": 10000
+          },
+          "minItems": 1,
+          "maxItems": 64
+        },
+        "ease": {
+          "enum": [
+            "linear",
+            "smoothstep",
+            "hold"
+          ]
+        }
+      }
+    },
+    "state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "durationMs",
+        "loop",
+        "tracks"
+      ],
+      "properties": {
+        "durationMs": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 30000
+        },
+        "loop": {
+          "type": "boolean"
+        },
+        "tracks": {
+          "type": "object",
+          "maxProperties": 128,
+          "propertyNames": {
+            "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,63}$"
+          },
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 1801,
+            "items": {
+              "$ref": "#/$defs/key"
+            }
+          }
+        }
+      }
+    }
+  }
+}

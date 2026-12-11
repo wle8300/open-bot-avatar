@@ -7,3 +7,6 @@ coverage/
 .env*
 *.log
 .DS_Store
+
+# Reproducible whole-body inspection grid (large generated source)
+reference/openrive/gourd-solid-prototype.rml
