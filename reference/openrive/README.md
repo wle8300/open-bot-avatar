@@ -136,3 +136,12 @@ nine-state Rive contract and the same interruptible 180 ms transitions.
 The updated lean collection is 5,595,051 bytes
 (164,468–182,181 bytes per character).
 The browser and physical playback evidence are recorded separately.
+
+Verification of this revised collection: all 33 lean runtime variants
+completed a full Success cycle at 192 px with zero sampled blank/clipped
+frames. Vertical opaque centroid excursion was 8.21–10.74 px;
+opaque area ratio was 1.13–1.18.
+All 2,376 ordered activity interruptions at ~30 ms again passed, with
+maximum adjacent sampled centroid movement 0.67 px and no edge samples.
+17 unit tests and typecheck passed. Physical acceptance of the revised
+celebration remains separate.
