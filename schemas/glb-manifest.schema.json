@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/wle8300/open-bot-avatar/main/schemas/glb-manifest.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "profile",
+    "model",
+    "transitionMs",
+    "states"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "profile": {
+      "const": "glb"
+    },
+    "model": {
+      "const": "avatar.glb"
+    },
+    "transitionMs": {
+      "type": "number",
+      "minimum": 50,
+      "maximum": 500
+    },
+    "states": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "inactive",
+        "idle",
+        "listening",
+        "thinking",
+        "working",
+        "awaitingApproval",
+        "responding",
+        "success",
+        "error"
+      ],
+      "properties": {
+        "inactive": {
+          "$ref": "#/$defs/clip"
+        },
+        "idle": {
+          "$ref": "#/$defs/clip"
+        },
+        "listening": {
+          "$ref": "#/$defs/clip"
+        },
+        "thinking": {
+          "$ref": "#/$defs/clip"
+        },
+        "working": {
+          "$ref": "#/$defs/clip"
+        },
+        "awaitingApproval": {
+          "$ref": "#/$defs/clip"
+        },
+        "responding": {
+          "$ref": "#/$defs/clip"
+        },
+        "success": {
+          "$ref": "#/$defs/clip"
+        },
+        "error": {
+          "$ref": "#/$defs/clip"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "clip": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "clip",
+        "loop"
+      ],
+      "properties": {
+        "clip": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "\\S"
+        },
+        "loop": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

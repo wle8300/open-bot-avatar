@@ -13,8 +13,9 @@
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1 --port 4176 --strictPort",
     "typecheck": "tsc -p .",
-    "test": "vitest run tests/contract.test.ts tests/sprite-profile.test.ts tests/glb-profile.test.ts",
-    "test:e2e": "playwright test"
+    "test": "vitest run tests/contract.test.ts tests/sprite-profile.test.ts tests/glb-profile.test.ts tests/executable-spec.test.ts",
+    "test:e2e": "playwright test",
+    "avatar:check": "node --experimental-strip-types tools/avatar-check.ts"
   },
   "dependencies": {
     "@rive-app/canvas-lite": "2.57.1",
@@ -24,6 +25,7 @@
     "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.11",
     "@types/three": "^0.187.0",
+    "ajv": "8.17.1",
     "typescript": "^7.0.2",
     "vite": "^8.4.0",
     "vitest": "^5.1.2"

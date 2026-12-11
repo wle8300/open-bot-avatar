@@ -1,12 +1,13 @@
 # Open Bot Avatar
 
-An open, MIT-licensed contract for animated AI assistant avatars. Author a character once in Rive, export a compliant `.riv` file, and an implementing app can automatically tell the character what its bot is doing.
+An open, MIT-licensed contract for animated AI assistant avatars. Author a character once in a supported profile (Rive, sprite atlas, or experimental GLB), and an implementing app can automatically tell the character what its bot is doing.
 
 **Status: v0.1 draft.** The browser playground, original reference and independently OpenRive-authored candidate avatars are working. Native conformance is not yet certified.
 
 - [Specification](docs/spec.md)
 - [Experimental sprite atlas profile](docs/sprite-atlas-profile.md)
 - [Experimental GLB profile](docs/glb-profile.md)
+- [Executable specification, choreography compiler and conformance runner](docs/executable-spec.md)
 - [Reference Rive source](reference/scene.rml)
 - [Download reference avatar](public/gourd-reference-avatar.riv) (free-plan Rive splash screen retained)
 - [OpenRive authoring workflow and 33 Gourd candidates](reference/openrive/README.md)
@@ -23,7 +24,7 @@ pnpm dev
 
 Open http://127.0.0.1:4176. Select **Gourd Bot** for the interactive Rive example or **Blu** for a video demonstration of the experimental 3D avatar workflow. The 3D video is not a conformance claim or an interactive GLB implementation. You can also choose your own .riv file. Switch all nine activity states, including rapid interruptions with the adjustable stress test. The full historical Rive gallery is available at `/?gallery=all` for development and regression testing. Files are read locally in the browser, not uploaded to a server. No account or Gourd dependency is required.
 
-Open `/glb.html` for the separate experimental interactive GLB playground, with an original synthetic reference and local GLB + manifest imports. Blu remains a video showcase only in this public repository.
+Open `/glb.html` for the separate experimental interactive GLB playground, with an original synthetic reference, local GLB + manifest imports, choreography compilation/export and deterministic conformance. Blu remains a video showcase only in this public repository.
 
 ## Create an avatar
 
