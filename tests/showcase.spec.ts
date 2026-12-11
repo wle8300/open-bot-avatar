@@ -4,7 +4,7 @@ test('focused showcase plays Blu video only and restores interactive Gourd contr
   await page.goto('/');
   const select=page.getByLabel('Avatar showcase');
   await expect(select).toBeEnabled();
-  expect(await select.locator('option').evaluateAll(opts=>opts.map(o=>(o as HTMLOptionElement).value))).toEqual(['','solid/inspect/gourd-bot.riv','blu-demo.mp4']);
+  expect(await select.locator('option').evaluateAll(opts=>opts.map(o=>(o as HTMLOptionElement).value))).toEqual(['','solid/inspect/gourd-bot.riv','blu-demo.mp4','robot-glb']);
   await select.selectOption('blu-demo.mp4');
   await expect(page.locator('#blu-video')).toBeVisible();
   await expect(page.locator('#avatar')).toBeHidden();
