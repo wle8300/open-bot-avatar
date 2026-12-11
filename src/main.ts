@@ -267,15 +267,15 @@ const runtimeDownload=get<HTMLAnchorElement>('runtime-download');
 const runtimeLoad=get<HTMLButtonElement>('runtime-load');
 gallery.addEventListener('change', () => {
   const valid = galleryFiles.has(gallery.value);
-  const isBlu=gallery.value==='blu-demo.mp4';galleryLoad.disabled = !valid&&!isBlu; galleryDownload.hidden = !valid;
+  const isBlu=gallery.value==='blu-demo.mp4', isRobot=gallery.value==='robot-glb';galleryLoad.disabled = !valid&&!isBlu&&!isRobot; galleryDownload.hidden = !valid;
   const runtime=solidRuntime.get(gallery.value);
   runtimeDownload.hidden=!runtime;runtimeLoad.hidden=!runtime;
   if(runtime)runtimeDownload.href='./'+runtime;else runtimeDownload.removeAttribute('href');
   if(valid) galleryDownload.href = './' + gallery.value;
   else galleryDownload.removeAttribute('href');
-  if(!expandedGallery){if(isBlu)loadBlu();else if(valid)void loadBundled(gallery.value);}
+  if(!expandedGallery){if(isRobot)location.href='./glb.html?example=robot';else if(isBlu)loadBlu();else if(valid)void loadBundled(gallery.value);}
 });
-galleryLoad.addEventListener('click', () => {if(gallery.value==='blu-demo.mp4')loadBlu();else if(galleryFiles.has(gallery.value)) void loadBundled(gallery.value);});
+galleryLoad.addEventListener('click', () => {if(gallery.value==='robot-glb')location.href='./glb.html?example=robot';else if(gallery.value==='blu-demo.mp4')loadBlu();else if(galleryFiles.has(gallery.value)) void loadBundled(gallery.value);});
 runtimeLoad.addEventListener('click',()=>{const path=solidRuntime.get(gallery.value);if(path)void loadBundled(path);});
 accentInput.addEventListener('input', () => {if(accent) accent.value = (0xff000000 | Number.parseInt(accentInput.value.slice(1),16)) >>> 0;});
 get<HTMLInputElement>('background').addEventListener('input', (e) => {document.querySelector<HTMLElement>('.canvas-wrap')!.style.backgroundColor = (e.target as HTMLInputElement).value;});

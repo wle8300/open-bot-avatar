@@ -22,3 +22,39 @@ test('compile a local rig, exercise conformance, export and revalidate the autho
  await expect(page.getByRole('status')).toContainText('GLB loaded');
  expect(errors).toEqual([]);
 });
+
+test('RobotExpressive showcase opens a live nine-state character and passes conformance',async({page})=>{
+ const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('/');
+ await page.locator('#gallery').selectOption('robot-glb');
+ await expect(page).toHaveURL(/glb\.html\?example=robot/);
+ await expect(page.getByRole('status')).toContainText('GLB loaded');
+ await expect(page.locator('#robot-credit')).toBeVisible();
+ for(const activity of ['inactive','idle','listening','thinking','working','awaitingApproval','responding','success','error']){
+  await page.locator(`[data-activity="${activity}"]`).click();
+  await expect(page.locator('#weights')).toHaveText(JSON.stringify({[activity]:1}));
+ }
+ await page.getByRole('button',{name:'Run deterministic conformance'}).click();
+ await expect(page.locator('#conformance-result')).toContainText('"passed": true');
+ await expect(page.locator('#conformance-result')).toContainText('"orderedTransitions": 216');
+ await expect(page.locator('#conformance-result')).toContainText('"rapidInterruptions": 81');
+ expect(errors).toEqual([]);
+});
+
+test('a slow older example request cannot replace the most recent selection', async({page})=>{
+ await page.goto('/glb.html');
+ let release!:()=>void;
+ const gate=new Promise<void>(resolve=>{release=resolve;});
+ let intercepted!:()=>void;
+ const waiting=new Promise<void>(resolve=>{intercepted=resolve;});
+ await page.route('**/glb/robot/avatar.glb',async route=>{intercepted();await gate;await route.continue();});
+ await page.locator('#robot').click();
+ await waiting;
+ await page.locator('#reference').click();
+ await expect(page.getByRole('status')).toContainText('GLB loaded');
+ await expect(page.locator('#robot-credit')).toBeHidden();
+ release();
+ await page.waitForResponse('**/glb/robot/avatar.glb');
+ await page.waitForTimeout(300);
+ await expect(page.locator('#robot-credit')).toBeHidden();
+});
