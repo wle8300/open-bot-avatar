@@ -124,3 +124,15 @@ browser measurements, not a certificate of native performance.
 The lean collection totals 5,316,135 bytes (156,360–173,442 bytes each);
 the inspection collection totals 69,934,957 bytes. Native playback,
 device performance and intentional application migration remain separate.
+
+### Celebratory Success motion (December 11)
+
+Success now performs two elastic hops, squashes on landing, tilts slightly,
+and narrows the rounded-rectangle eyes into a happy squint. Neutral endpoints
+keep the loop seamless. The authored pose is fitted against each species'
+actual projected silhouette, preserving the bounce but limiting stretch
+when it would otherwise clip a tall shape. This is still the standard
+nine-state Rive contract and the same interruptible 180 ms transitions.
+The updated lean collection is 5,595,051 bytes
+(164,468–182,181 bytes per character).
+The browser and physical playback evidence are recorded separately.
